@@ -4,7 +4,7 @@ import city.cs.engine.*;
 import city.cs.engine.Shape;
 import org.jbox2d.common.Vec2;
 
-import javax.swing.JFrame;
+import javax.swing.*;
 
 import java.awt.*;
 import java.io.IOException;
@@ -56,6 +56,11 @@ public class Game {
        //  JFrame debugView = new DebugViewer(world, 500, 500);
 
         // start our game world simulation!
+        // Force repaint every 16ms (~60 FPS)
+        Timer timer = new Timer(16, e -> view.repaint());
+        timer.start();
+
+
         world.start();
     }
 

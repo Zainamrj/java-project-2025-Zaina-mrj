@@ -1,17 +1,22 @@
 package game;
 import city.cs.engine.UserView;
 import javax.swing.*;
-
 import java.awt.*;
 
-public class GameView extends UserView {
+public  class GameView extends UserView {
+    private Image background;
+
     public GameView(GameWorld world, int width, int height) {
         super(world, width, height);
+        background = new ImageIcon("data/background.png").getImage();
+
+
     }
-    private Image background;{
-        background = new ImageIcon("data/university.gif").getImage();
+
+    @Override
+    public void paintComponent(Graphics g) {
+        g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
     }
-    protected void paintBackground(Graphics2D g) {
-        g.drawImage(background, 0, 0, this);
-    }
+
+
 }
