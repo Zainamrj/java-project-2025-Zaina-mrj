@@ -2,12 +2,13 @@ package game;
 
 import city.cs.engine.*;
 
-public class Player extends DynamicBody {
+public class Student extends DynamicBody {
     private static final Shape studentShape = new BoxShape(1, 2);
 
     private static final BodyImage image =
-            new BodyImage("/data/character1.png", 4f);
-    public Player(World world) {
+            new BodyImage("data/bg.png", 4f);
+
+    public Student(World world) {
         super(world, studentShape);
         addImage(image);
     }
@@ -29,3 +30,4 @@ public class Player extends DynamicBody {
         this.credits += amount;
     }
 }
+
