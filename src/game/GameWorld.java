@@ -7,10 +7,12 @@ import java.util.List;
 
 
 public class GameWorld extends World {
-
+    private Player1 player1;
 
     public GameWorld() {
         super();
+
+        World world = new World();
 
         // make the ground
         Shape shape = new BoxShape(11, 0.5f);
@@ -18,16 +20,10 @@ public class GameWorld extends World {
         ground.setPosition(new Vec2(0f, -11.5f));
 
         // make the character
-        Player1 player1 = new Player1(this);
-        player1.setPosition(new Vec2(7, -9));
+        player1 = new Player1(this);
+        player1.setPosition(new Vec2(0, 0));
         this.getDynamicBodies();
 
     }
 
-    public List<DynamicBody> getDynamicBodies() {
-        return;   }
-
-
-    public void addBody(Player1 player) {
-    }
 }
