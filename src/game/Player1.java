@@ -2,14 +2,14 @@ package game;
 
 import city.cs.engine.*;
 
-public class Student extends DynamicBody {
-    private static final Shape studentShape = new BoxShape(1, 2);
+public class Player1 extends DynamicBody {
+    private static final Shape playerShape = new BoxShape(1, 2);
 
     private static final BodyImage image =
-            new BodyImage("data/bg.png", 4f);
+            new BodyImage("data/player1.png", 2f);
 
-    public Student(World world) {
-        super(world, studentShape);
+    public Player1 (World world) {
+        super(world, playerShape);
         addImage(image);
     }
 

@@ -12,8 +12,8 @@ public class GameWorld extends World {
         ground.setPosition(new Vec2(0f, -11.5f));
 
         // make the character
-        Student student = new Student(this);
-        student.setPosition(new Vec2(7, -9));
+        Player1 player1 = new Player1(this);
+        player1.setPosition(new Vec2(7, -9));
 
 
     }
