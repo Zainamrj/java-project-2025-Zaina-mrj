@@ -1,72 +1,40 @@
 package game;
 
 import city.cs.engine.*;
-import city.cs.engine.Shape;
 import org.jbox2d.common.Vec2;
 
 import javax.swing.*;
-
 import java.awt.*;
-import java.io.IOException;
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
- * Your main game entry point
+ * Main game entry point
  */
 public class Game {
+    private MazeGame world;
 
-
-    private GameWorld world;
-
-    /** Initialise a new Game. */
-    public Game() {
-
-        //1. make an empty game world
-        //World world = new World();
-        world = new GameWorld();
-
-
-        //3. make a view to look into the game world
-       // UserView view = new UserView(world, 500, 500);
+    /** Initialize a new Game. */
+    public Game() throws InstantiationException, IllegalAccessException {
+        world = new MazeGame();
         GameView view = new GameView(world, 500, 500);
 
-
-        //optional: draw a 1-metre grid over the view
-        //view.setGridResolution(1);
-
-
-        //4. create a Java window (frame) and add the game
-        //   view to it
-        final JFrame frame = new JFrame("City Game");
+        // Create the game window
+        final JFrame frame = new JFrame("Maze Game");
         frame.add(view);
-
-        // enable the frame to quit the application
-        // when the x button is pressed
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationByPlatform(true);
-        // don't let the frame be resized
         frame.setResizable(false);
-        // size the frame to fit the world view
         frame.pack();
-        // finally, make the frame visible
         frame.setVisible(true);
 
-        //optional: uncomment this to make a debugging view
-       //  JFrame debugView = new DebugViewer(world, 500, 500);
-
-        // start our game world simulation!
-        // Force repaint every 16ms (~60 FPS)
+        // Start repaint timer (60 FPS)
         Timer timer = new Timer(16, e -> view.repaint());
         timer.start();
-
 
         world.start();
     }
 
     /** Run the game. */
-    public static void main(String[] args) {
-
+    public static void main(String[] args) throws InstantiationException, IllegalAccessException {
         new Game();
     }
 }
