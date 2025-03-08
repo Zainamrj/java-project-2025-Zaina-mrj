@@ -1,6 +1,9 @@
 package game;
 
 import city.cs.engine.*;
+import city.cs.engine.Shape;
+
+import java.awt.*;
 
 public class Enemy extends GameObject {
     private static final Shape enemyShape = new CircleShape(0.5f);
@@ -17,5 +20,8 @@ public class Enemy extends GameObject {
             // Enemy collision logic with player
             ((Player1) other).handleCollision(this);
         }
+    }
+
+    public void draw(Graphics2D g) {
     }
 }

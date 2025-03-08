@@ -85,8 +85,9 @@ public class Player1 extends GameObject {
         Shape shape = getShape();
         if (shape instanceof BoxShape) {
             BoxShape box = (BoxShape) shape;
-            float width = ((BoxShape)getShape()).halfWidth * 2;
-            float height = ((BoxShape)getShape()).halfHeight * 2;
+            float width = ((BoxShape) getShape()).width;
+            float height = ((BoxShape) getShape()).height;
+
 
 
             g.drawRect(x - (int)(width/2), y - (int)(height/2), (int)width, (int)height);
