@@ -10,57 +10,61 @@ public class GameWorld extends World {
     public GameWorld() {
         super();
 
-        // World world = new World(); // Redundant line
+        float mazeWidth = 1000; //Desired maze width
+        float mazeHeight = 800; //Desired maze height
 
         // make the ground
-        Shape shape = new BoxShape(11, 0.5f);
+        Shape shape = new BoxShape(mazeWidth/22, 0.5f); //Scale the ground to the new size
         StaticBody ground = new StaticBody(this, shape);
-        ground.setPosition(new Vec2(0f, -11.5f));
+        ground.setPosition(new Vec2(0f, -mazeHeight/16)); //Lower the ground to the new y axis
 
         // make the character
         player1 = new Player1(this);
-        player1.setPosition(new Vec2(-10, -10)); //Start the player at the purple square
+        player1.setPosition(new Vec2(-mazeWidth/2 + 50, -mazeHeight/2+100)); //Place the player into the purple square, give some offset
 
-        // Add Platforms based on the maze image
-        float platformWidth = 1.0f; // Width of each platform block
+        //Scaling based on the image, to fit the height of 800
+        float platformWidth = 35.71f; // Width of each platform block (scaled from 1 to fit mazeWidth)
         float platformHeight = 0.5f; // Height of each platform block
-        float startX = -10; // Starting x position
-        float startY = -9;  // Starting y position, just above the ground
+        float startX = -mazeWidth/2 + platformWidth/2; // Starting x position, centered
+        float startY = -mazeHeight/2 + 100;  // Starting y position
 
         //Outer Walls of the maze
-        createPlatform(startX, startY, 21, platformHeight); // Bottom
-        createPlatform(startX, startY+17, 21, platformHeight); // Top
-        createPlatform(startX, startY+8, platformWidth, 9); // Left
-        createPlatform(startX+20, startY+8, platformWidth, 9); //Right
+        createPlatform(startX, startY, mazeWidth/platformWidth, platformHeight); // Bottom
+        createPlatform(startX, startY+(17*platformWidth/2), mazeWidth/platformWidth, platformHeight); // Top
+        createPlatform(startX, startY+(8*platformWidth/2), platformHeight, (9*platformWidth/2)/platformHeight); // Left
+        createPlatform(startX+(20*platformWidth/2), startY+(8*platformWidth/2), platformHeight, (9*platformWidth/2)/platformHeight); //Right
 
         //Maze Wall
-        createPlatform(startX+1, startY+1, 6, platformHeight);
-        createPlatform(startX+8, startY+1, 12, platformHeight);
+        createPlatform(startX+platformWidth/2, startY+platformWidth/2, 6, platformHeight);
+        createPlatform(startX+(8*platformWidth/2), startY+platformWidth/2, 12, platformHeight);
 
-        createPlatform(startX+1, startY+3, 6, platformHeight);
-        createPlatform(startX+8, startY+3, 6, platformHeight);
-        createPlatform(startX+15, startY+3, 5, platformHeight);
+        createPlatform(startX+platformWidth/2, startY+(3*platformWidth/2), 6, platformHeight);
+        createPlatform(startX+(8*platformWidth/2), startY+(3*platformWidth/2), 6, platformHeight);
+        createPlatform(startX+(15*platformWidth/2), startY+(3*platformWidth/2), 5, platformHeight);
 
-        createPlatform(startX+1, startY+5, 6, platformHeight);
-        createPlatform(startX+8, startY+5, 6, platformHeight);
-        createPlatform(startX+15, startY+5, 5, platformHeight);
+        createPlatform(startX+platformWidth/2, startY+(5*platformWidth/2), 6, platformHeight);
+        createPlatform(startX+(8*platformWidth/2), startY+(5*platformWidth/2), 6, platformHeight);
+        createPlatform(startX+(15*platformWidth/2), startY+(5*platformWidth/2), 5, platformHeight);
 
-        createPlatform(startX+1, startY+7, 12, platformHeight);
-        createPlatform(startX+14, startY+7, 6, platformHeight);
+        createPlatform(startX+platformWidth/2, startY+(7*platformWidth/2), 12, platformHeight);
+        createPlatform(startX+(14*platformWidth/2), startY+(7*platformWidth/2), 6, platformHeight);
 
-        createPlatform(startX+1, startY+9, 6, platformHeight);
-        createPlatform(startX+8, startY+9, 6, platformHeight);
-        createPlatform(startX+15, startY+9, 5, platformHeight);
+        createPlatform(startX+platformWidth/2, startY+(9*platformWidth/2), 6, platformHeight);
+        createPlatform(startX+(8*platformWidth/2), startY+(9*platformWidth/2), 6, platformHeight);
+        createPlatform(startX+(15*platformWidth/2), startY+(9*platformWidth/2), 5, platformHeight);
 
-        createPlatform(startX+1, startY+11, 6, platformHeight);
-        createPlatform(startX+8, startY+11, 6, platformHeight);
-        createPlatform(startX+15, startY+11, 5, platformHeight);
+        createPlatform(startX+platformWidth/2, startY+(11*platformWidth/2), 6, platformHeight);
+        createPlatform(startX+(8*platformWidth/2), startY+(11*platformWidth/2), 6, platformHeight);
+        createPlatform(startX+(15*platformWidth/2), startY+(11*platformWidth/2), 5, platformHeight);
 
-        createPlatform(startX+1, startY+13, 12, platformHeight);
-        createPlatform(startX+14, startY+13, 6, platformHeight);
+        createPlatform(startX+platformWidth/2, startY+(13*platformWidth/2), 12, platformHeight);
+        createPlatform(startX+(14*platformWidth/2), startY+(13*platformWidth/2), 6, platformHeight);
 
-        createPlatform(startX+1, startY+15, 6, platformHeight);
-        createPlatform(startX+8, startY+15, 12, platformHeight);
+        createPlatform(startX+platformWidth/2, startY+(15*platformWidth/2), 6, platformHeight);
+        createPlatform(startX+(8*platformWidth/2), startY+(15*platformWidth/2), 12, platformHeight);
+
+        System.out.println(mazeWidth/platformWidth); //Prints out the width of the maze
+
     }
 
     private void createPlatform(float x, float y, float width, float height) {
@@ -73,4 +77,3 @@ public class GameWorld extends World {
         return player1;
     }
 }
-
