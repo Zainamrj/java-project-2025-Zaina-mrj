@@ -8,6 +8,7 @@ import java.awt.event.KeyEvent;
  * Key handler to control an Walker.
  */
 public class Controller extends KeyAdapter {
+<<<<<<< HEAD
     private static final float WALKING_SPEED = 4;
     private Player1 body;
 
@@ -16,17 +17,22 @@ public class Controller extends KeyAdapter {
         this.body = body;
 =======
 public class Controller implements KeyListener, MouseListener, StepListener {
+=======
+>>>>>>> parent of d13129d (added player controls)
     private static final float WALKING_SPEED = 4;
-    private Player1 player;
-    private WorldView view;
-    private Vec2 mousePosition;
+    private Player1 body;
 
+<<<<<<< HEAD
     public Controller(Player1 player, WorldView view) {
         this.player = player;
         this.view = view;
         // Initialize mouse position off-screen
         this.mousePosition = new Vec2(-1000, -1000);
 >>>>>>> parent of 35bec1a (controller updated)
+=======
+    public Controller(Player1 body) {
+        this.body = body;
+>>>>>>> parent of d13129d (added player controls)
     }
 
     /**
@@ -59,6 +65,7 @@ public class Controller implements KeyListener, MouseListener, StepListener {
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     public void setBody(Player1 body) {
         this.body = body;
@@ -104,5 +111,9 @@ public class Controller implements KeyListener, MouseListener, StepListener {
     @Override
     public void postStep(StepEvent stepEvent) {
 >>>>>>> parent of 35bec1a (controller updated)
+=======
+    public void setBody(Player1 body) {
+        this.body = body;
+>>>>>>> parent of d13129d (added player controls)
     }
 }

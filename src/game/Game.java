@@ -31,6 +31,7 @@ public class Game {
         world = new GameWorld();
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         //3. make a view to look into the game world
         // UserView view = new UserView(world, 500, 500);
         GameView view = new GameView(world, 500, 500);
@@ -38,10 +39,16 @@ public class Game {
         // Create a view of the world (1000x800 pixels)
         view = new GameView(world, 1000, 800);
 >>>>>>> parent of 35bec1a (controller updated)
+=======
+        //3. make a view to look into the game world
+        // UserView view = new UserView(world, 500, 500);
+        GameView view = new GameView(world, 500, 500);
+>>>>>>> parent of d13129d (added player controls)
 
         //optional: draw a 1-metre grid over the view
         //view.setGridResolution(1);
 
+<<<<<<< HEAD
 <<<<<<< HEAD
         //4. create a Java window (frame) and add the game
 =======
@@ -52,15 +59,22 @@ public class Game {
 
         // Create a Java window (frame) and add the game
 >>>>>>> parent of 35bec1a (controller updated)
+=======
+        //4. create a Java window (frame) and add the game
+>>>>>>> parent of d13129d (added player controls)
         // view to it
         final JFrame frame = new JFrame("City Game");
         frame.add(view);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         // enable the frame to quit the application
 =======
         // Enable the frame to quit the application
 >>>>>>> parent of 35bec1a (controller updated)
+=======
+        // enable the frame to quit the application
+>>>>>>> parent of d13129d (added player controls)
         // when the x button is pressed
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationByPlatform(true);
