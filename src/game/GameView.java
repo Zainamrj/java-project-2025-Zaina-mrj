@@ -3,13 +3,16 @@ package game;
 import city.cs.engine.UserView;
 
 import javax.swing.*;
+
 import java.awt.*;
 
 public class GameView extends UserView {
+
     private Image backgroundImage;
 
     public GameView(GameWorld world, int width, int height) {
         super(world, width, height);
+
         // Load the background image
         backgroundImage = new ImageIcon("data/background.png").getImage();
     }
