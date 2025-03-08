@@ -12,8 +12,10 @@ public class Game {
         // Create the world
         world = new GameWorld();
 
-        // Create a view of the world (1000x800 pixels)
-        view = new GameView(world, 1000, 800);
+        // Create a view of the world (size based on the grid dimensions)
+        view = new GameView(world,
+                (int)(GameWorld.getGridWidth() * GameWorld.getCellSize()),
+                (int)(GameWorld.getGridHeight() * GameWorld.getCellSize()));
 
         // Create a controller
         controller = new Controller(world.getPlayer(), view);
@@ -23,13 +25,11 @@ public class Game {
         view.addMouseListener(controller);
         world.addStepListener(controller);
 
-        // Create a Java window (frame) and add the game
-        // view to it
-        final JFrame frame = new JFrame("City Game");
+        // Create a Java window (frame) and add the game view to it
+        final JFrame frame = new JFrame("Maze Game");
         frame.add(view);
 
-        // Enable the frame to quit the application
-        // when the x button is pressed
+        // Enable the frame to quit the application when the x button is pressed
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationByPlatform(true);
         // Don't let the frame be resized
