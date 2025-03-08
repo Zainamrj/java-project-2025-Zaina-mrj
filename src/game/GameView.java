@@ -23,4 +23,3 @@ public class GameView extends UserView {
     }
 }
 
-
