@@ -1,75 +1,47 @@
 package game;
 
-import city.cs.engine.UserView;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import city.cs.engine.*;
+import org.jbox2d.common.Vec2;
 
-/**
- * Key handler to control an Walker.
- */
-public class Controller extends KeyAdapter {
-<<<<<<< HEAD
-    private static final float WALKING_SPEED = 4;
-    private Player1 body;
+import java.awt.event.*;
 
-<<<<<<< HEAD
-    public Controller(Player1 body) {
-        this.body = body;
-=======
 public class Controller implements KeyListener, MouseListener, StepListener {
-=======
->>>>>>> parent of d13129d (added player controls)
     private static final float WALKING_SPEED = 4;
-    private Player1 body;
+    private Player1 player;
+    private WorldView view;
+    private Vec2 mousePosition;
 
-<<<<<<< HEAD
     public Controller(Player1 player, WorldView view) {
         this.player = player;
         this.view = view;
         // Initialize mouse position off-screen
         this.mousePosition = new Vec2(-1000, -1000);
->>>>>>> parent of 35bec1a (controller updated)
-=======
-    public Controller(Player1 body) {
-        this.body = body;
->>>>>>> parent of d13129d (added player controls)
     }
 
-    /**
-     * Handle key presses for walking and jumping.
-     * @param e description of the key event
-     */
+    public Controller(Player1 player) {
+    }
+
+    // KeyListener methods
     @Override
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
-        if (code == KeyEvent.VK_Q) { // Q = quit
-            System.exit(0);
-        } else if (code == KeyEvent.VK_LEFT) {
-            body.startWalking(-WALKING_SPEED); // move left
+        if (code == KeyEvent.VK_LEFT) {
+            player.startWalking(-WALKING_SPEED);
         } else if (code == KeyEvent.VK_RIGHT) {
-            body.startWalking(WALKING_SPEED); // move right
+            player.startWalking(WALKING_SPEED);
+        } else if (code == KeyEvent.VK_UP) {
+            player.jump(10);
         }
     }
 
-    /**
-     * Handle key releases
-     * @param e description of the key event
-     */
     @Override
     public void keyReleased(KeyEvent e) {
         int code = e.getKeyCode();
-        if (code == KeyEvent.VK_LEFT) {
-            body.stopWalking();
-        } else if (code == KeyEvent.VK_RIGHT) {
-            body.stopWalking();
+        if (code == KeyEvent.VK_LEFT || code == KeyEvent.VK_RIGHT) {
+            player.stopWalking();
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    public void setBody(Player1 body) {
-        this.body = body;
-=======
     @Override
     public void keyTyped(KeyEvent e) {
     }
@@ -110,10 +82,5 @@ public class Controller implements KeyListener, MouseListener, StepListener {
 
     @Override
     public void postStep(StepEvent stepEvent) {
->>>>>>> parent of 35bec1a (controller updated)
-=======
-    public void setBody(Player1 body) {
-        this.body = body;
->>>>>>> parent of d13129d (added player controls)
     }
 }
