@@ -10,6 +10,7 @@ public class GameWorld extends World {
     public GameWorld() {
         super();
 
+<<<<<<< HEAD
         float mazeWidth = 1000; //Desired maze width
         float mazeHeight = 800; //Desired maze height
 
@@ -73,7 +74,27 @@ public class GameWorld extends World {
         platform.setPosition(new Vec2(x + width/2, y));
     }
 
+=======
+        // make the ground
+        Shape shape = new BoxShape(11, 0.5f);
+        StaticBody ground = new StaticBody(this, shape);
+        ground.setPosition(new Vec2(0f, -11.5f));
+
+        // make the character
+        player1 = new Player1(this);
+        player1.setPosition(new Vec2(0, 0));
+
+        // Add Platforms
+        Platform platform1 = new Platform(this, -5, -5);
+        Platform platform2 = new Platform(this, 3, -2);
+        Platform platform3 = new Platform(this, -8, 1);
+
+    }
+
+    // Add a getter method for the player
+>>>>>>> parent of 35bec1a (controller updated)
     public Player1 getPlayer() {
         return player1;
     }
 }
+

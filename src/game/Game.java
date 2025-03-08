@@ -30,19 +30,37 @@ public class Game {
         //World world = new World();
         world = new GameWorld();
 
+<<<<<<< HEAD
         //3. make a view to look into the game world
         // UserView view = new UserView(world, 500, 500);
         GameView view = new GameView(world, 500, 500);
+=======
+        // Create a view of the world (1000x800 pixels)
+        view = new GameView(world, 1000, 800);
+>>>>>>> parent of 35bec1a (controller updated)
 
         //optional: draw a 1-metre grid over the view
         //view.setGridResolution(1);
 
+<<<<<<< HEAD
         //4. create a Java window (frame) and add the game
+=======
+        // Add the controller as listeners
+        view.addKeyListener(controller);
+        view.addMouseListener(controller);
+        world.addStepListener(controller);
+
+        // Create a Java window (frame) and add the game
+>>>>>>> parent of 35bec1a (controller updated)
         // view to it
         final JFrame frame = new JFrame("City Game");
         frame.add(view);
 
+<<<<<<< HEAD
         // enable the frame to quit the application
+=======
+        // Enable the frame to quit the application
+>>>>>>> parent of 35bec1a (controller updated)
         // when the x button is pressed
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationByPlatform(true);
