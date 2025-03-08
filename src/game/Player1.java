@@ -9,7 +9,6 @@ public class Player1 extends GameObject {
     private static final BodyImage imageLeft = new BodyImage("data/player1_left.png", 2f);
     private static final BodyImage imageUp = new BodyImage("data/player1_up.png", 2f);
     private static final BodyImage imageDown = new BodyImage("data/player1_down.png", 2f);
-    public Object stopWalking;
 
     private int score;
     private int lives;
@@ -86,12 +85,16 @@ public class Player1 extends GameObject {
         Shape shape = getShape();
         if (shape instanceof BoxShape) {
             BoxShape box = (BoxShape) shape;
-            int width = (int) (box.getWidth() * 2);
-            int height = (int) (box.getHeight() * 2);
-            g.drawRect(x - width/2, y - height/2, width, height);
+            float width = ((BoxShape)getShape()).halfWidth * 2;
+            float height = ((BoxShape)getShape()).halfHeight * 2;
+
+
+            g.drawRect(x - (int)(width/2), y - (int)(height/2), (int)width, (int)height);
         }
     }
 
+
+    @Override
     public void setPosition(Vec2 position) {
         super.setPosition(position);
         updatePlayerImage(position.sub(getPosition()));
@@ -107,5 +110,9 @@ public class Player1 extends GameObject {
     public void resetPosition() {
         setPosition(new Vec2(0, 0));
         setLinearVelocity(new Vec2(0, 0));
+    }
+
+    public Shape getShape() {
+        return playerShape;
     }
 }
