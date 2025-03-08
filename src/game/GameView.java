@@ -21,13 +21,11 @@ public class GameView extends UserView {
 
     @Override
     protected void paintForeground(Graphics2D g) {
-        // Display game statistics
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 20));
         g.drawString("Score: " + world.getPlayer().getScore(), 20, 30);
         g.drawString("Lives: " + world.getPlayer().getLives(), 20, 60);
 
-        // Display health bar
         int health = world.getPlayer().getHealth();
         g.setColor(Color.RED);
         g.fillRect(20, 70, 100, 20);
@@ -35,6 +33,14 @@ public class GameView extends UserView {
         g.fillRect(20, 70, health, 20);
         g.setColor(Color.WHITE);
         g.drawRect(20, 70, 100, 20);
+
+        world.getPlayer().draw(g);
+
+        for (Enemy enemy : world.getEnemies()) {
+            enemy.draw(g);
+        }
+        for (Collectible collectible : world.getCollectibles()) {
+            collectible.draw(g);
+        }
     }
 }
-

@@ -20,9 +20,7 @@ public class Controller implements KeyListener, MouseListener, StepListener {
     }
 
     @Override
-    public void keyTyped(KeyEvent e) {
-
-    }
+    public void keyTyped(KeyEvent e) {}
 
     @Override
     public void keyPressed(KeyEvent e) {
@@ -43,7 +41,6 @@ public class Controller implements KeyListener, MouseListener, StepListener {
                 ));
             }
         } else if (code == KeyEvent.VK_SPACE) {
-            // Implement special ability
             System.out.println("Special ability activated!");
         }
     }
@@ -64,7 +61,24 @@ public class Controller implements KeyListener, MouseListener, StepListener {
         }
     }
 
-    // ... existing mouse methods ...
+    @Override
+    public void mouseClicked(MouseEvent e) {}
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+        mousePosition = view.viewToWorld(e.getPoint());
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        mousePosition = new Vec2(-1000, -1000);
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e) {}
+
+    @Override
+    public void mouseExited(MouseEvent e) {}
 
     @Override
     public void preStep(StepEvent stepEvent) {
@@ -75,7 +89,6 @@ public class Controller implements KeyListener, MouseListener, StepListener {
             float speed = isRunning ? RUNNING_SPEED : WALKING_SPEED;
             player.setLinearVelocity(direction.mul(speed));
 
-            // Snap to grid
             player.setPosition(new Vec2(
                     Math.round(player.getPosition().x / GameWorld.CELL_SIZE) * GameWorld.CELL_SIZE,
                     Math.round(player.getPosition().y / GameWorld.CELL_SIZE) * GameWorld.CELL_SIZE
@@ -84,34 +97,5 @@ public class Controller implements KeyListener, MouseListener, StepListener {
     }
 
     @Override
-    public void postStep(StepEvent stepEvent) {
-
-    }
-
-    @Override
-    public void mouseClicked(MouseEvent e) {
-
-    }
-
-    @Override
-    public void mousePressed(MouseEvent e) {
-
-    }
-
-    @Override
-    public void mouseReleased(MouseEvent e) {
-
-    }
-
-    @Override
-    public void mouseEntered(MouseEvent e) {
-
-    }
-
-    @Override
-    public void mouseExited(MouseEvent e) {
-
-    }
-
-    // ... existing postStep method ...
+    public void postStep(StepEvent stepEvent) {}
 }
