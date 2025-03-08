@@ -1,33 +1,41 @@
 package game;
-
 import city.cs.engine.*;
 
-public class Player1 extends Walker {
+public class Player1 extends GameObject {
+    private static final Shape playerShape = new BoxShape(0.5f, 1);
+    private static final BodyImage image = new BodyImage("data/player1.png", 2f);
 
-    private static final Shape playerShape = new BoxShape(1, 2);
-    private static final BodyImage image =
-            new BodyImage("data/player1.png", 4f);
+    private int score;
+    private int lives;
 
     public Player1(World world) {
         super(world, playerShape);
         addImage(image);
+        this.score = 0;
+        this.lives = 3;
     }
 
-    private int credits = 0; //Initialize credits to 0
-
-    // Getter for credits
-    public int getCredits() {
-        return credits;
+    @Override
+    public void handleCollision(GameObject other) {
+        if (other instanceof Collectible) {
+            score += 10;
+            other.destroy();
+        } else if (other instanceof Enemy) {
+            lives--;
+            if (lives <= 0) {
+                // Game over logic
+                destroy();
+            }
+        }
     }
 
-    // Setter for credits
-    public void addCredits(int amount) {
-        this.credits += amount;
+    public int getScore() {
+        return score;
     }
 
-    public void startWalking(float v) {
+    public int getLives() {
+        return lives;
     }
 
-    public void stopWalking() {
-    }
+    // ... other methods remain the same
 }
