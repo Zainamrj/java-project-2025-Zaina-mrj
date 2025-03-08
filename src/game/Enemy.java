@@ -16,12 +16,9 @@ public class Enemy extends GameObject {
 
     @Override
     public void handleCollision(GameObject other) {
-        if (other instanceof Player1) {
+        if (other instanceof Player1 player) {
             // Enemy collision logic with player
-            ((Player1) other).handleCollision(this);
+            player.handleCollision(this);
         }
-    }
-
-    public void draw(Graphics2D g) {
     }
 }
