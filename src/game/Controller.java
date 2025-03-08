@@ -6,7 +6,7 @@ import org.jbox2d.common.Vec2;
 import java.awt.event.*;
 
 public class Controller implements KeyListener, MouseListener, StepListener {
-    private static final float WALKING_SPEED = GameWorld.CELL_SIZE * 2 ;
+    private static final float WALKING_SPEED = 4;
     private Player1 player;
     private WorldView view;
     private Vec2 mousePosition;
@@ -77,12 +77,6 @@ public class Controller implements KeyListener, MouseListener, StepListener {
             Vec2 direction = mousePosition.sub(playerPosition);
             direction.normalize();
             player.setLinearVelocity(direction.mul(WALKING_SPEED));
-
-            // Snap to grid
-            player.setPosition(new Vec2(
-                    Math.round(player.getPosition().x / GameWorld.CELL_SIZE) * GameWorld.CELL_SIZE,
-                    Math.round(player.getPosition().y / GameWorld.CELL_SIZE) * GameWorld.CELL_SIZE
-            ));
         }
     }
 
