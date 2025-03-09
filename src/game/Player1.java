@@ -1,93 +1,33 @@
 package game;
+
 import city.cs.engine.*;
-import org.jbox2d.common.Vec2;
-import java.awt.Graphics2D;
 
-public class Player1 extends GameObject {
-    private static final Shape playerShape = new BoxShape(0.5f, 1);
+public class Player1 extends Walker {
+    private static final Shape playerShape = new BoxShape(0.5f, 1); // Example: Reduced width and height
+    private static final BodyImage image = new BodyImage("data/player1.png", 2f); // Example: Reduced scaling
+    ;
 
-
-    private int score;
-    private int lives;
-    private BodyImage currentImage;
-    private Vec2 lastDirection;
-
-
-
-
-    @Override
-    public void handleCollision(GameObject other) {
-        if (other instanceof Collectible) {
-            score += 10;
-            other.destroy();
-        } else if (other instanceof Enemy) {
-            lives--;
-            if (lives <= 0) {
-                destroy();
-            }
-        }
+    public Player1 (World world) {
+        super(world, playerShape);
+        addImage(image);
     }
 
-    public int getScore() {
-        return score;
-    }
+    private int credits;
 
-    public int getLives() {
-        return lives;
-    }
-
-    public void addScore(int amount) {
-        this.score += amount;
-    }
-
-    @Override
-    public void startWalking(float speed) {
-        super.startWalking(speed);
-        updatePlayerImage(speed > 0 ? new Vec2(1, 0) : new Vec2(-1, 0));
-    }
-
-    private void updatePlayerImage(Vec2 vec2) {
-    }
-
-    @Override
-    public void jump(float speed) {
-        super.jump(speed);
-        updatePlayerImage(new Vec2(0, 1));
-    }
-
-    
-
-    public void draw(Graphics2D g) {
-        Vec2 position = getPosition();
-        int x = (int) position.x;
-        int y = (int) position.y;
-        Shape shape = getShape();
-        if (shape instanceof BoxShape) {
-            BoxShape box = (BoxShape) shape;
-
-
-
-
-        }
+    {
+        this.credits = 0; //Initialize credits to 0
     }
 
 
-    
-   
-
-    public void decrementLives() {
-        lives--;
-        if (lives <= 0) {
-            destroy();
-        }
+    // Getter for credits
+    public int getCredits() {
+        return credits;
     }
 
-    public void resetPosition() {
-        setPosition(new Vec2(0, 0));
-        setLinearVelocity(new Vec2(0, 0));
+    // Setter for credits
+    public void addCredits(int amount) {
+        this.credits += amount;
     }
 
-    public Shape getShape() {
-        return playerShape;
-    }
 }
+

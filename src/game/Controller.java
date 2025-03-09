@@ -2,85 +2,62 @@ package game;
 
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
-
 import java.awt.event.*;
 
-public class Controller implements KeyListener, MouseListener, StepListener {
+public class Controller implements KeyListener {
     private static final float WALKING_SPEED = 4;
-    private Player1 player;
-    private WorldView view;
-    private Vec2 mousePosition;
-
-    public Controller(Player1 player, WorldView view) {
-        this.player = player;
-        this.view = view;
-        // Initialize mouse position off-screen
-        this.mousePosition = new Vec2(-1000, -1000);
-    }
+    private static final float JUMP_FORCE = 12;
+    private static boolean isShiftPressed = false;
+    private final float SPRINT_MULTIPLIER = 2.0f;
+    private final Player1 player;
 
     public Controller(Player1 player) {
+        this.player = player;
     }
 
-    // KeyListener methods
+    @Override
+    public void keyTyped(KeyEvent e) {
+        // Not used but required by KeyListener
+    }
+
     @Override
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
-        if (code == KeyEvent.VK_LEFT) {
-            player.startWalking(-WALKING_SPEED);
-        } else if (code == KeyEvent.VK_RIGHT) {
-            player.startWalking(WALKING_SPEED);
-        } else if (code == KeyEvent.VK_UP) {
-            player.jump(10);
+        float speed = isShiftPressed ? WALKING_SPEED * SPRINT_MULTIPLIER : WALKING_SPEED;
+
+        switch (code) {
+            case KeyEvent.VK_SHIFT:
+                isShiftPressed = true;
+                break;
+            case KeyEvent.VK_ESCAPE:
+                System.exit(0);
+                break;
+            case KeyEvent.VK_UP:
+                if (player.getLinearVelocity().y == 0) { // Prevent mid-air jumping
+                    player.jump(JUMP_FORCE);
+                }
+                break;
+            case KeyEvent.VK_LEFT:
+                player.startWalking(-speed);
+                break;
+            case KeyEvent.VK_RIGHT:
+                player.startWalking(speed);
+                break;
         }
     }
 
     @Override
     public void keyReleased(KeyEvent e) {
         int code = e.getKeyCode();
-        if (code == KeyEvent.VK_LEFT || code == KeyEvent.VK_RIGHT) {
-            player.stopWalking();
+
+        switch (code) {
+            case KeyEvent.VK_SHIFT:
+                isShiftPressed = false;
+                break;
+            case KeyEvent.VK_LEFT:
+            case KeyEvent.VK_RIGHT:
+                player.stopWalking();
+                break;
         }
-    }
-
-    @Override
-    public void keyTyped(KeyEvent e) {
-    }
-
-    // MouseListener methods
-    @Override
-    public void mousePressed(MouseEvent e) {
-        mousePosition = view.viewToWorld(e.getPoint());
-    }
-
-    @Override
-    public void mouseReleased(MouseEvent e) {
-        mousePosition = new Vec2(-1000, -1000); // Move off-screen when released
-    }
-
-    @Override
-    public void mouseClicked(MouseEvent e) {
-    }
-
-    @Override
-    public void mouseEntered(MouseEvent e) {
-    }
-
-    @Override
-    public void mouseExited(MouseEvent e) {
-    }
-
-    // StepListener method
-    @Override
-    public void preStep(StepEvent stepEvent) {
-        if (mousePosition.x != -1000 && mousePosition.y != -1000) {
-            Vec2 playerPosition = player.getPosition();
-            Vec2 direction = mousePosition.sub(playerPosition);
-            direction.normalize();
-            player.setLinearVelocity(direction.mul(WALKING_SPEED));
-        }
-    }
-
-    @Override
-    public void postStep(StepEvent stepEvent) {
     }
 }
