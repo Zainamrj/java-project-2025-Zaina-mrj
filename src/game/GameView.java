@@ -2,9 +2,10 @@ package game;
 
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
-
 import java.awt.*;
 import javax.swing.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class GameView extends UserView implements StepListener {
 
@@ -33,6 +34,27 @@ public class GameView extends UserView implements StepListener {
         ImageIcon originalIcon = new ImageIcon("data/Background.png");
         Image originalImage = originalIcon.getImage();
         background = originalImage.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+
+        // Add mouse listener to ensure focus is maintained when clicked
+        this.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                requestFocusInWindow();
+            }
+        });
+
+        // Add a focus gained/lost listener that prints debug info
+        this.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                System.out.println("GameView gained focus");
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                System.out.println("GameView lost focus");
+            }
+        });
     }
 
     @Override
@@ -99,7 +121,7 @@ public class GameView extends UserView implements StepListener {
             g.fillRoundRect(width / 2 - messageWidth / 2, 30, messageWidth, 40, 10, 10);
             g.setColor(Color.white);
             g.setFont(new Font("Arial", Font.BOLD, 20));
-            getCentre();
+            g.drawString(message, width / 2 - metrics.stringWidth(message) / 2, 55);
         }
 
         // Display game over message with improved styling
@@ -115,36 +137,44 @@ public class GameView extends UserView implements StepListener {
                 // Fallback to text
                 g.setColor(Color.red);
                 g.setFont(new Font("Arial", Font.BOLD, 60));
-                getCentre();
+                drawCenteredString(g, "GAME OVER", width / 2, height / 2 - 50);
             }
 
             g.setFont(new Font("Arial", Font.BOLD, 30));
-            getCentre();
+            drawCenteredString(g, "Final Score: " + player.getScore(), width / 2, height / 2 + 50);
 
             // Add additional stats
             g.setFont(new Font("Arial", Font.PLAIN, 20));
-            getCentre();
+            drawCenteredString(g, "Press ESC to exit", width / 2, height / 2 + 100);
 
             // Restart instructions with button-like appearance
             g.setColor(new Color(200, 50, 50));
             g.fillRoundRect(width / 2 - 100, height / 2 + 150, 200, 40, 10, 10);
             g.setColor(Color.white);
             g.setFont(new Font("Arial", Font.BOLD, 20));
-            getCentre();
+            drawCenteredString(g, "Exit Game", width / 2, height / 2 + 175);
         }
 
-        // Display level completed message
+        // Display focus status for debugging
+        g.setColor(Color.yellow);
+        g.setFont(new Font("Arial", Font.PLAIN, 12));
+        g.drawString("Has Focus: " + this.hasFocus(), width - 100, height - 20);
+    }
 
-
+    // Helper method to draw centered text
+    private void drawCenteredString(Graphics g, String text, int x, int y) {
+        FontMetrics metrics = g.getFontMetrics();
+        int textWidth = metrics.stringWidth(text);
+        g.drawString(text, x - textWidth / 2, y);
     }
 
     @Override
     public void preStep(StepEvent stepEvent) {
-
+        // Not used but required by StepListener
     }
 
     @Override
     public void postStep(StepEvent stepEvent) {
-
+        // Not used but required by StepListener
     }
 }

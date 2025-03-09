@@ -6,7 +6,7 @@ import org.jbox2d.common.Vec2;
 public class Player extends Walker implements StepListener {
     private static final Shape playerShape = new BoxShape(0.5f, 1);
     private static final BodyImage imageRight = new BodyImage("data/player1.png", 2f);
-    private static final BodyImage imageLeft = new BodyImage("data/player1.png", 2f); // This should be flipped in image editor for better visuals
+    private static final BodyImage imageLeft = new BodyImage("data/player1.png", 2f);
 
     private float baseSpeed = 5;
     private float currentSpeed = baseSpeed;
@@ -32,6 +32,16 @@ public class Player extends Walker implements StepListener {
         world.addStepListener(this);
         // Initial image facing right
         updatePlayerImage();
+    }
+
+    // Jump method that was missing in the original code
+    public void jump(float force) {
+        if (!isJumping) {
+            this.applyImpulse(new Vec2(0, force));
+            isJumping = true;
+            jumpindex = 0;
+            System.out.println("Player jumped with force: " + force);
+        }
     }
 
     // Improved method to update player image based on direction
