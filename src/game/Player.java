@@ -6,61 +6,66 @@ import org.jbox2d.common.Vec2;
 public class Player extends Walker implements StepListener {
     private static final Shape playerShape = new BoxShape(0.5f, 1);
     private static final BodyImage imageRight = new BodyImage("data/player1.png", 2f);
-    private static final BodyImage imageLeft = new BodyImage("data/player1.png", 2f);
 
-    private final float baseSpeed = 5;
+
+    private float baseSpeed = 5;
+    private float money=0;
     private float currentSpeed = baseSpeed;
-    private int score = 0;
+    private static int score = 0;
     private static int lives = 3;
     private boolean isJumping = false;
-    private boolean facingRight = true;
-    private boolean onGround = false;
+    private int jumpCooldown = 0;
+    private boolean levelCompleted = false;
     private int boost = 0;
     private boolean boostActive = false;
     private int boostDuration = 0;
     private int bullets = 5;
-    private int money = 0;
-    private int powerups = 0;
+    private boolean facingRight = true;
+    private int powerups =0;
 
 
-    private final World world;
+
+
+    private World world;
+
 
     public Player(World world) {
         super(world, playerShape);
         this.world = world;
         world.addStepListener(this);
+
+        for (Fixture fixture : this.getFixtureList()) {
+            fixture.setDensity(1.5f);
+        }
+
+        this.setGravityScale(1.2f);
         updatePlayerImage();
+    }
+
+
+
+    private void updatePlayerImage() {
     }
 
     public void jump(float force) {
-        if (onGround) {
-            Vec2 velocity = this.getLinearVelocity();
-            this.setLinearVelocity(new Vec2(velocity.x, 0)); // Keep movement
-            this.applyImpulse(new Vec2(0, force * 1.5f)); // Jump higher
-            isJumping = true;
-            onGround = false;
+        if (canJump()) {
+            Vec2 vel = this.getLinearVelocity();
+            if (vel.y <= 0) {
+                this.setLinearVelocity(new Vec2(vel.x, 0));
+                this.applyImpulse(new Vec2(0, force));
+                isJumping = true;
+                jumpCooldown = 30;
+            }
         }
     }
 
-    private void updatePlayerImage() {
-        this.removeAllImages();
-        this.addImage(facingRight ? imageRight : imageLeft);
+    public boolean canJump() {
+        return jumpCooldown <= 0;
     }
+    
 
-    public void moveLeft() {
-        this.startWalking(-currentSpeed);
-        facingRight = false;
-        updatePlayerImage();
-    }
-
-    public void moveRight() {
-        this.startWalking(currentSpeed);
-        facingRight = true;
-        updatePlayerImage();
-    }
-
-    public void stopMoving() {
-        this.setLinearVelocity(new Vec2(0, getLinearVelocity().y));
+    public void addboost() {
+        boost++;
     }
 
     public void activateBoost() {
@@ -72,44 +77,36 @@ public class Player extends Walker implements StepListener {
         }
     }
 
+    public void addBullets() {
+        bullets++;
+    }
+
+    public int getBullets() {
+        return bullets;
+    }
+
     @Override
     public void preStep(StepEvent stepEvent) {
-        if (boostActive) {
-            boostDuration--;
-            if (boostDuration <= 0) {
-                boostActive = false;
-                currentSpeed = baseSpeed;
-            }
-        }
+        if (jumpCooldown > 0) jumpCooldown--;
 
         if (this.getPosition().y < -15) {
-            lives--;
+            loseLives();
             this.setPosition(new Vec2(3, -9f));
+            this.setLinearVelocity(new Vec2(0, 0));
         }
-
-        onGround = Math.abs(this.getLinearVelocity().y) < 0.1f;
     }
 
     @Override
-    public void postStep(StepEvent stepEvent) {}
+    public void postStep(StepEvent stepEvent) {
 
-    public void shoot() {
-        Vec2 BulletPosition = this.getPosition().add(new Vec2(1, 0));
-        Vec2 velocity = new Vec2(6, 0);
-
-        Shoot b = new Shoot(world, BulletPosition, velocity);
     }
 
-    public int addboost() {
-        return boost++;
-    }
-
-    public void addBerries() {
+    public void addMoney() {
         money++;
     }
 
-    public int getBerries() {
-        return money;
+    public int getMoney() {
+        return (int) money;
     }
 
     public int getLives() {
@@ -123,22 +120,40 @@ public class Player extends Walker implements StepListener {
     public void loseLives() {
         lives--;
     }
+
     public int getPowerups() {
         return powerups;
     }
+
+
+    public void addPowerups() {
+        powerups++;
+    }
+
+
+
+
+
+    public void flipImage(boolean flipped){
+        this.removeAllImages();
+        if (flipped) {this.addImage(imageRight).flipHorizontal();}
+        else {this.addImage(imageRight);}
+    }
+
+
 
     public int addScore(int i) {
         return score++;
     }
 
-    public int addBullets() {
-        return bullets++;
-    }
 
+        public void shoot() {
+            Vec2 BulletPosition = this.getPosition().add(new Vec2(1, 0));
+            Vec2 velocity = new Vec2(6, 0);
 
-    public int addPowerups() {
-        return powerups++;
-    }
+            Bullet b = new Bullet(world, BulletPosition, velocity);
+        }
+
 
     public int getScore() {
         return score;
@@ -148,12 +163,12 @@ public class Player extends Walker implements StepListener {
         return boost;
     }
 
-    public int getBullets() {
-        return bullets;
+    public float getSpeed() {
+        return baseSpeed;
     }
 
 
-    public boolean isLevelCompleted() {
-        return true;
-    }
 }
+
+
+

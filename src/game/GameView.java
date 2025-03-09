@@ -39,7 +39,7 @@ public class GameView extends UserView implements StepListener{
     protected void paintForeground (Graphics2D g){
         g.setColor(Color.white);
         g.setFont(new Font("Arial", Font.PLAIN, 20));
-        g.drawString("Berries:" + player.getBerries(), 20, 40);
+        g.drawString("Berries:" + player.getMoney(), 20, 40);
         g.drawString("Lives:" + player.getLives(), 20, 60);
         g.drawString("Powerups:" + player.getPowerups(), 20, 80);
 
@@ -50,7 +50,7 @@ public class GameView extends UserView implements StepListener{
         {g.drawImage(heartIcon, 20+ (i * (heartSize + 5)), 90, heartSize, heartSize, this);}
 
         int berrySize = 30;
-        for (int i = 0; i < player.getBerries(); i++)
+        for (int i = 0; i < player.getMoney(); i++)
         {g.drawImage(berryIconIcon, 30+ (i * (berrySize + 5)), 120, berrySize, berrySize, this);}
 
         if (player.getLives() == 0){
@@ -60,13 +60,6 @@ public class GameView extends UserView implements StepListener{
             getWorld().stop();
         }
 
-        if (player.isLevelCompleted()) {
-            g.setColor(Color.GREEN);
-            g.setFont(new Font("Arial", Font.BOLD, 30));
-            g.drawString("Congratulations! Level Completed!", 150, 200);
-            getWorld().stop();
-
-        }
 
 
 
