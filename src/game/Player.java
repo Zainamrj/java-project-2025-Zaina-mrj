@@ -6,7 +6,7 @@ import org.jbox2d.common.Vec2;
 public class Player extends Walker implements StepListener {
     private static final Shape playerShape = new BoxShape(0.5f, 1);
     private static final BodyImage imageRight = new BodyImage("data/player1.png", 2f);
-    private static final BodyImage imageLeft = new BodyImage("data/player1.png", 2f); // Flipped image
+    private static final BodyImage imageLeft = new BodyImage("data/player1.png", 2f); // This should be flipped in image editor for better visuals
 
     private float baseSpeed = 5;
     private float currentSpeed = baseSpeed;
@@ -21,15 +21,50 @@ public class Player extends Walker implements StepListener {
     private int bullets = 5; // Initial bullet count
     private AttachedImage sparkEffect = null;
     private boolean facingRight = true;
+    private AttachedImage currentImage = null;
 
     private World world;
     private int fc, ic;
 
     public Player(World world) {
         super(world, playerShape);
-        addImage(imageRight);
         this.world = world;
         world.addStepListener(this);
+        // Initial image facing right
+        updatePlayerImage();
+    }
+
+    // Improved method to update player image based on direction
+    private void updatePlayerImage() {
+        // Remove existing images
+        this.removeAllImages();
+
+        // Add the correct directional image
+        if (facingRight) {
+            currentImage = this.addImage(imageRight);
+        } else {
+            // For left-facing, we'll use the same image but flip it horizontally
+            currentImage = this.addImage(imageLeft);
+            // Apply horizontal flip transformation
+            currentImage.flipHorizontal();
+        }
+
+        // Re-add spark effect if active
+        if (boostActive) {
+            addSparkEffect();
+        }
+    }
+
+    private void addSparkEffect() {
+        // Remove previous spark effect if exists
+        if (sparkEffect != null) {
+            this.removeAttachedImage(sparkEffect);
+        }
+
+        // Add spark effect above player
+        sparkEffect = this.addImage(new BodyImage("data/spark.gif", 1f));
+        // Position the spark above the player
+        sparkEffect.setOffset(new Vec2(0, 1.5f));
     }
 
     public void addScore(int points) {
@@ -76,15 +111,8 @@ public class Player extends Walker implements StepListener {
             boostDuration = 300; // Duration in steps (approximately 5 seconds)
             currentSpeed = baseSpeed * 1.5f; // 50% speed increase
 
-            // Remove previous spark effect if exists
-            if (sparkEffect != null) {
-                this.removeAttachedImage(sparkEffect);
-            }
-
-            // Add spark effect above player
-            sparkEffect = this.addImage(new BodyImage("data/spark.gif", 1f));
-            // Position the spark above the player
-            sparkEffect.setOffset(new Vec2(0, 1.5f));
+            // Add spark effect
+            addSparkEffect();
         }
     }
 
@@ -114,30 +142,11 @@ public class Player extends Walker implements StepListener {
         }
     }
 
-    // Flip player direction
+    // Improved flip horizontal method
     public void flipHorizontal(boolean right) {
-        if (right && !facingRight) {
-            // Change to face right
-            this.removeAllImages();
-            this.addImage(imageRight);
-            facingRight = true;
-
-            // Re-add spark effect if active
-            if (boostActive && sparkEffect != null) {
-                sparkEffect = this.addImage(new BodyImage("data/spark.gif", 1f));
-                sparkEffect.setOffset(new Vec2(0, 1.5f));
-            }
-        } else if (!right && facingRight) {
-            // Change to face left
-            this.removeAllImages();
-            this.addImage(imageLeft);
-            facingRight = false;
-
-            // Re-add spark effect if active
-            if (boostActive && sparkEffect != null) {
-                sparkEffect = this.addImage(new BodyImage("data/spark.gif", 1f));
-                sparkEffect.setOffset(new Vec2(0, 1.5f));
-            }
+        if (right != facingRight) {
+            facingRight = right;
+            updatePlayerImage();
         }
     }
 
@@ -186,8 +195,3 @@ public class Player extends Walker implements StepListener {
     public void postStep(StepEvent stepEvent) {
     }
 }
-
-
-
-
-

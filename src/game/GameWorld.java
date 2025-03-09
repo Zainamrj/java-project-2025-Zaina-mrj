@@ -11,6 +11,9 @@ public class GameWorld extends World {
     private TimeHandler timeHandler;
     private Timer timer;
     private int winScore = 100; // Score needed to win the game
+    private String currentMessage = "";
+    private int messageTimer = 0;
+    private ExitGate exitGate;
 
     public GameWorld() {
         super();
@@ -32,6 +35,9 @@ public class GameWorld extends World {
 
         // Add enemies
         addEnemies();
+
+        // Add exit gate at the end of level
+        exitGate = new ExitGate(this, new Vec2(100, -8f));
 
         // Set up game timer (update every second)
         timeHandler = new TimeHandler(this);
@@ -60,6 +66,10 @@ public class GameWorld extends World {
 
         StaticBody platform6 = new StaticBody(this, platformShape);
         platform6.setPosition(new Vec2(60, 0f));
+
+        // Final platform for exit gate
+        StaticBody finalPlatform = new StaticBody(this, platformShape);
+        finalPlatform.setPosition(new Vec2(100, -10f));
 
         // Sloped platform (rotated)
         Shape slopedPlatformShape = new BoxShape(4f, 0.5f);
@@ -107,7 +117,9 @@ public class GameWorld extends World {
                 60, -10f,
                 70, 5f,
                 80, 2f,
-                90, -10f
+                90, -10f,
+                95, -8f,     // Added near the exit
+                99, -8f      // Added near the exit
         };
 
         for (int i = 0; i < coinPositions.length; i += 2) {
@@ -120,7 +132,8 @@ public class GameWorld extends World {
         float[][] livePositions = {
                 {1, -4f},
                 {32, -2f},
-                {70, 6f}
+                {70, 6f},
+                {95, -5f}    // Added near end
         };
 
         for (float[] pos : livePositions) {
@@ -133,7 +146,8 @@ public class GameWorld extends World {
         float[][] boostPositions = {
                 {15, -3f},
                 {45, 2f},
-                {85, 3f}
+                {85, 3f},
+                {92, -6f}    // Added near end
         };
 
         for (float[] pos : boostPositions) {
@@ -146,7 +160,8 @@ public class GameWorld extends World {
                 {10, -3f},
                 {38, -4f},
                 {65, 5f},
-                {92, -5f}
+                {92, -5f},
+                {98, -8f}    // Added near end
         };
 
         for (float[] pos : bulletPositions) {
@@ -161,7 +176,8 @@ public class GameWorld extends World {
                 {10, -9f},
                 {40, -9f},
                 {65, -9f},
-                {75, 5f}
+                {75, 5f},
+                {95, -9f}    // Added near end to guard exit
         };
 
         for (float[] pos : enemyPositions) {
@@ -200,12 +216,41 @@ public class GameWorld extends World {
         return timeHandler.getTimeRemaining();
     }
 
+    public int getWinScore() {
+        return winScore;
+    }
+
+    public String getCurrentMessage() {
+        return currentMessage;
+    }
+
+    public void showMessage(String message) {
+        this.currentMessage = message;
+        this.messageTimer = 180; // Show message for 3 seconds (60 steps = 1 second)
+    }
+
+    public void clearMessage() {
+        this.currentMessage = "";
+        this.messageTimer = 0;
+    }
+
+    public void updateMessage() {
+        if (messageTimer > 0) {
+            messageTimer--;
+            if (messageTimer <= 0) {
+                clearMessage();
+            }
+        }
+    }
+
     /**
      * Check if player has enough score to win the level
      */
     public void checkWinCondition() {
         if (player.getScore() >= winScore) {
-            setLevelCompleted(true);
+            // Allow exit gate to be active, but don't complete level yet
+            // Player needs to reach the gate
+            showMessage("You have enough points to exit! Find the gate!");
         }
     }
 
@@ -226,4 +271,5 @@ public class GameWorld extends World {
         // Stop the physics simulation
         this.stop();
     }
+
 }
