@@ -2,10 +2,11 @@ package game;
 
 import city.cs.engine.UserView;
 
+
 import javax.swing.*;
 import java.awt.*;
 
-<<<<<<< HEAD
+
 public class GameView extends UserView implements StepListener {
 
     private Player player;
@@ -163,4 +164,4 @@ public class GameView extends UserView {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);}
 }
->>>>>>> parent of 84fc1aa (Changed the whole concept of game from maze as mazegame was too complex for this engine)
+
