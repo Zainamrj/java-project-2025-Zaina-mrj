@@ -10,9 +10,11 @@ public class Controller implements KeyListener {
     private static boolean isShiftPressed = false;
     private final float SPRINT_MULTIPLIER = 2.0f;
     private final Player player;
+    private final GameWorld gameWorld;
 
-    public Controller(Player player) {
+    public Controller(Player player, GameWorld gameWorld) {
         this.player = player;
+        this.gameWorld = gameWorld;
     }
 
     @Override
@@ -23,30 +25,47 @@ public class Controller implements KeyListener {
     @Override
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
-        float speed = isShiftPressed ? WALKING_SPEED * SPRINT_MULTIPLIER : WALKING_SPEED;
+        float speed = isShiftPressed ? WALKING_SPEED * SPRINT_MULTIPLIER : player.getSpeed();
 
         switch (code) {
             case KeyEvent.VK_SHIFT:
                 isShiftPressed = true;
                 break;
             case KeyEvent.VK_ESCAPE:
-                System.exit(0);
+                gameWorld.endGame(false); // End game on escape
                 break;
+            case KeyEvent.VK_SPACE:
             case KeyEvent.VK_UP:
+            case KeyEvent.VK_W:
                 if (player.getLinearVelocity().y == 0) { // Prevent mid-air jumping
                     player.jump(JUMP_FORCE);
                 }
                 break;
             case KeyEvent.VK_LEFT:
+            case KeyEvent.VK_A:
+                player.flipHorizontal(false); // Face left
                 player.startWalking(-speed);
                 break;
             case KeyEvent.VK_RIGHT:
+            case KeyEvent.VK_D:
+                player.flipHorizontal(true); // Face right
                 player.startWalking(speed);
                 break;
             case KeyEvent.VK_S:
+            case KeyEvent.VK_CONTROL:
                 player.shoot();
                 break;
-
+            case KeyEvent.VK_B:
+                player.activateBoost(); // Use a speed boost if available
+                break;
+            case KeyEvent.VK_P:
+                // Pause/unpause game
+                if (gameWorld.isRunning()) {
+                    gameWorld.stop();
+                } else {
+                    gameWorld.start();
+                }
+                break;
         }
     }
 
@@ -60,8 +79,15 @@ public class Controller implements KeyListener {
                 break;
             case KeyEvent.VK_LEFT:
             case KeyEvent.VK_RIGHT:
+            case KeyEvent.VK_A:
+            case KeyEvent.VK_D:
                 player.stopWalking();
                 break;
         }
     }
 }
+
+
+
+
+

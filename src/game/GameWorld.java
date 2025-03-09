@@ -1,33 +1,54 @@
 package game;
 
 import city.cs.engine.*;
-
 import javax.swing.Timer;
 import org.jbox2d.common.Vec2;
 
-
-
 public class GameWorld extends World {
     private Player player;
+    private boolean gameOver = false;
+    private boolean levelCompleted = false;
+    private TimeHandler timeHandler;
+    private Timer timer;
+    private int winScore = 100; // Score needed to win the game
+
     public GameWorld() {
         super();
 
-        //Ground
-        Shape shape = new BoxShape(2000,0.5f);
-        StaticBody ground = new StaticBody(this,shape);
-        ground.setPosition(new Vec2(0f,-12f));
+        // Ground
+        Shape shape = new BoxShape(2000, 0.5f);
+        StaticBody ground = new StaticBody(this, shape);
+        ground.setPosition(new Vec2(0f, -12f));
 
-        //Platform
+        // Create various platform types
+        createPlatforms();
+
+        // Player
+        this.player = new Player(this);
+        player.setPosition(new Vec2(3, -9f));
+
+        // Add collectible items
+        addPickups();
+
+        // Add enemies
+        addEnemies();
+
+        // Set up game timer (update every second)
+        timeHandler = new TimeHandler(this);
+        timer = new Timer(1000, timeHandler);
+        timer.setInitialDelay(1000);
+        timer.start();
+    }
+
+    private void createPlatforms() {
+        // Standard horizontal platforms
         Shape platformShape = new BoxShape(3.5f, 0.5f);
         StaticBody platform1 = new StaticBody(this, platformShape);
         platform1.setPosition(new Vec2(0, -5f));
 
-
-        //Platform 2
         StaticBody platform2 = new StaticBody(this, platformShape);
         platform2.setPosition(new Vec2(8, 0f));
 
-        //Platform 3
         StaticBody platform3 = new StaticBody(this, platformShape);
         platform3.setPosition(new Vec2(16, -5f));
 
@@ -40,49 +61,169 @@ public class GameWorld extends World {
         StaticBody platform6 = new StaticBody(this, platformShape);
         platform6.setPosition(new Vec2(60, 0f));
 
+        // Sloped platform (rotated)
+        Shape slopedPlatformShape = new BoxShape(4f, 0.5f);
+        StaticBody slopedPlatform = new StaticBody(this, slopedPlatformShape);
+        slopedPlatform.setPosition(new Vec2(25, -3f));
+        slopedPlatform.setAngle(0.3f); // Slightly rotated
 
+        // Vertical platforms (walls)
+        Shape wallShape = new BoxShape(0.5f, 3f);
+        StaticBody wall1 = new StaticBody(this, wallShape);
+        wall1.setPosition(new Vec2(32, -8f));
 
+        StaticBody wall2 = new StaticBody(this, wallShape);
+        wall2.setPosition(new Vec2(45, -3f));
 
-        //Player
-        this.player = new Player(this);
-        player.setPosition(new Vec2(3,-9f));
+        // Floating island (combination of platforms)
+        StaticBody islandBase = new StaticBody(this, platformShape);
+        islandBase.setPosition(new Vec2(70, 3f));
 
+        Shape smallPlatform = new BoxShape(1f, 0.5f);
+        StaticBody islandLeft = new StaticBody(this, smallPlatform);
+        islandLeft.setPosition(new Vec2(66, 2f));
 
+        StaticBody islandRight = new StaticBody(this, smallPlatform);
+        islandRight.setPosition(new Vec2(74, 2f));
 
-        //Coins
-        float playerX = 3;
-        float coinY = -10f;
-        float[] berryOffsets = {-6, 20, 60, 80, 90, 100};
+        // Custom platform using the Platform class
+        Platform customPlatform = new Platform(this, new Vec2(85, 0f));
 
-        for (float offset : berryOffsets) {
-            Pickup berry = new Pickup(this);
-            berry.setPosition(new Vec2(playerX + offset, coinY));
-            berry.setGravityScale(0);
+        // Stairs-like platforms
+        for (int i = 0; i < 5; i++) {
+            StaticBody stair = new StaticBody(this, new BoxShape(1.0f, 0.5f));
+            stair.setPosition(new Vec2(90 + (i * 2), -10 + (i * 2)));
+        }
+    }
+
+    private void addPickups() {
+        // Coins at different locations
+        float[] coinPositions = {
+                -6, -10f,   // x, y coordinates
+                5, -3f,
+                20, -10f,
+                32, -10f,
+                45, -10f,
+                60, -10f,
+                70, 5f,
+                80, 2f,
+                90, -10f
+        };
+
+        for (int i = 0; i < coinPositions.length; i += 2) {
+            Pickup coin = new Pickup(this);
+            coin.setPosition(new Vec2(coinPositions[i], coinPositions[i+1]));
+            coin.setGravityScale(0);
         }
 
+        // Recovery items (hearts)
+        float[][] livePositions = {
+                {1, -4f},
+                {32, -2f},
+                {70, 6f}
+        };
 
-        //Recover
-        Recovery live1 = new Recovery(this);
-        live1.setPosition(new Vec2(1,-4f));
-        live1.setGravityScale(0);
+        for (float[] pos : livePositions) {
+            Recovery live = new Recovery(this);
+            live.setPosition(new Vec2(pos[0], pos[1]));
+            live.setGravityScale(0);
+        }
 
-        //Enemy
-        Enemy enemy = new Enemy(this);
-        enemy.setPosition(new Vec2(10, -9));
+        // Speed boosts
+        float[][] boostPositions = {
+                {15, -3f},
+                {45, 2f},
+                {85, 3f}
+        };
 
-        Enemy enemy2 = new Enemy(this);
-        enemy2.setPosition(new Vec2(40, -9));
+        for (float[] pos : boostPositions) {
+            Boost speedBoost = new Boost(this);
+            speedBoost.setPosition(new Vec2(pos[0], pos[1]));
+        }
 
-        //Timer timer = new Timer(10000, new TimerHandler(this));
-        //timer.setInitialDelay(100);
-        //timer.start();
+        // Bullet pickups
+        float[][] bulletPositions = {
+                {10, -3f},
+                {38, -4f},
+                {65, 5f},
+                {92, -5f}
+        };
 
-        //Lift lift = new Lift(this,59 );
-        //lift.setPosition(new Vec2(10, -2));
-
-
+        for (float[] pos : bulletPositions) {
+            BulletPickup bullet = new BulletPickup(this);
+            bullet.setPosition(new Vec2(pos[0], pos[1]));
+            bullet.setGravityScale(0);
+        }
     }
+
+    private void addEnemies() {
+        float[][] enemyPositions = {
+                {10, -9f},
+                {40, -9f},
+                {65, -9f},
+                {75, 5f}
+        };
+
+        for (float[] pos : enemyPositions) {
+            Enemy enemy = new Enemy(this);
+            enemy.setPosition(new Vec2(pos[0], pos[1]));
+        }
+    }
+
     public Player getPlayer() {
         return player;
+    }
+
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
+        if (gameOver) {
+            endGame(false);
+        }
+    }
+
+    public boolean isLevelCompleted() {
+        return levelCompleted;
+    }
+
+    public void setLevelCompleted(boolean levelCompleted) {
+        this.levelCompleted = levelCompleted;
+        if (levelCompleted) {
+            endGame(true);
+        }
+    }
+
+    public int getTimeRemaining() {
+        return timeHandler.getTimeRemaining();
+    }
+
+    /**
+     * Check if player has enough score to win the level
+     */
+    public void checkWinCondition() {
+        if (player.getScore() >= winScore) {
+            setLevelCompleted(true);
+        }
+    }
+
+    /**
+     * End the game - stops timer and world simulation
+     * @param completed Whether level was completed successfully
+     */
+    public void endGame(boolean completed) {
+        // Stop the timer
+        if (timer != null) {
+            timer.stop();
+        }
+
+        // Set appropriate game state
+        this.gameOver = !completed;
+        this.levelCompleted = completed;
+
+        // Stop the physics simulation
+        this.stop();
     }
 }

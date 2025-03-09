@@ -18,7 +18,7 @@ public class Boost extends DynamicBody implements CollisionListener, StepListene
         fixture.setDensity(0.3f);
 
 
-        addImage(new BodyImage("data/speed.png", 1.8f));
+        addImage(new BodyImage("data/boost.png" + "", 1.8f));
         addCollisionListener(this);
 
 
