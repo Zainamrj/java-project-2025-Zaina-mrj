@@ -3,73 +3,55 @@ package game;
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
-public class Enemy extends Walker implements StepListener, CollisionListener {
-    private static final BodyImage imageRight = new BodyImage("data/enemy.png", 2f);
-    private static final BodyImage imageLeft = new BodyImage("data/enemy.png", 2f);
-    private static final Shape enemyShape = new BoxShape(0.8f, 1.2f);
+public class Enemy extends Walker implements StepListener, CollisionListener{
+
+    private static final BodyImage profImage = new BodyImage("data/Enemy1.gif", 2f);
+    private static final Shape profShape = new BoxShape(1,2);
     private final int SPEED = 3;
+
+    /*
+    This implementation of moving is useful for multiple enemies with independent movement as
+    each instance you create moves relative to its starting position. The range value can be
+    increased to increase the amount of movement.
+     */
+
     private float left, right;
-    private final int RANGE = 5;
-    private int health = 2;
-    private boolean facingRight = true;
-    private AttachedImage currentImage = null;
-    private int shootCooldown = 0;
-    private final int SHOOT_INTERVAL = 100;
-    private static final float DETECTION_RANGE = 8.0f;
+    private final int RANGE = 2;
 
     public Enemy(World world) {
-        super(world, enemyShape);
+        super(world, profShape);
+        addImage(profImage);
         world.addStepListener(this);
         this.addCollisionListener(this);
-        updateEnemyImage();
         startWalking(SPEED);
-    }
-
-    private void updateEnemyImage() {
-        this.removeAllImages();
-        currentImage = this.addImage(facingRight ? imageRight : imageLeft);
-        if (!facingRight) currentImage.flipHorizontal();
     }
 
     @Override
     public void setPosition(Vec2 position) {
         super.setPosition(position);
-        left = position.x - RANGE;
-        right = position.x + RANGE;
-    }
-
-    private boolean isPlayerInRange(Player player) {
-        if (player == null) return false;
-        float distance = this.getPosition().sub(player.getPosition()).length();
-        return distance <= DETECTION_RANGE && (player.getPosition().x > this.getPosition().x == facingRight);
-    }
-
-    public void shoot() {
-        Vec2 bulletPosition = this.getPosition().add(new Vec2(facingRight ? 1 : -1, 0));
-        Vec2 velocity = new Vec2(facingRight ? 6 : -6, 0);
-        new EnemyShoot(getWorld(), bulletPosition, velocity);
+        left = position.x-RANGE;
+        right = position.x+RANGE;
     }
 
     @Override
     public void preStep(StepEvent stepEvent) {
-        if (getPosition().x > right) { facingRight = false; updateEnemyImage(); startWalking(-SPEED); }
-        if (getPosition().x < left) { facingRight = true; updateEnemyImage(); startWalking(SPEED); }
-        shootCooldown--;
-        if (shootCooldown <= 0) {
-            Player player = getWorld() instanceof GameWorld ? ((GameWorld) getWorld()).getPlayer() : null;
-            if (isPlayerInRange(player)) { shoot(); shootCooldown = SHOOT_INTERVAL; }
+        if (getPosition().x > right){
+            startWalking(-SPEED);
+        }
+        if (getPosition().x < left){
+            startWalking(SPEED);
         }
     }
 
     @Override
-    public void postStep(StepEvent stepEvent) {}
+    public void postStep(StepEvent stepEvent) {
+
+    }
     @Override
-    public void collide(CollisionEvent e) {
-        if (e.getOtherBody() instanceof Player player) { player.loseLives(); }
-        else if (e.getOtherBody() instanceof Bullet) {
-            health--;
-            if (health <= 0) { this.destroy(); e.getOtherBody().destroy(); }
-            else { e.getOtherBody().destroy(); }
+    public void collide (CollisionEvent a){
+        if (a.getOtherBody() instanceof Player player){
+            player.loseLives();
+
         }
     }
 }

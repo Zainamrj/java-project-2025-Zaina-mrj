@@ -18,10 +18,13 @@ public class Game {
         GameView view = new GameView(world, 1000, 800);
 
         // Create controller and attach it to the player
-        Controller controller = new Controller(world.getPlayer(), world);
+        Controller controller = new Controller(world.getPlayer());
         view.addKeyListener(controller);
         view.setFocusable(true);
         view.requestFocusInWindow();
+
+        // Create the maze
+        //new Maze(world);
 
         // Set up the main game window
         final JFrame frame = new JFrame("Maze Game");

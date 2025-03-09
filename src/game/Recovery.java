@@ -5,7 +5,7 @@ import city.cs.engine.*;
 public class Recovery extends Pickup{
     public Recovery(World world) {
         super(world);
-        addImage(new BodyImage("data/heart.png", 1));
+        addImage(new BodyImage("data/heart.gif", 1));
     }
 
     @Override

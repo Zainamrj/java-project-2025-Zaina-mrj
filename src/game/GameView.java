@@ -17,10 +17,6 @@ public class GameView extends UserView implements StepListener {
     private Image coinIcon = new ImageIcon("data/moneybag.png").getImage();
     private Image bulletIcon = new ImageIcon("data/bullet.png").getImage();
 
-    // New resources for enhanced UI
-    private Image victoryImage = new ImageIcon("data/victory.png").getImage();
-    private Image gameOverImage = new ImageIcon("data/gameover.png").getImage();
-
     public GameView(GameWorld world, int width, int height) {
         super(world, width, height);
         this.gameWorld = world;
@@ -38,7 +34,7 @@ public class GameView extends UserView implements StepListener {
     @Override
     protected void paintBackground(Graphics2D g) {
         // Create a parallax scrolling effect with three copies of the background
-        int bgPos = (int) (-player.getPosition().x * 0.5) % width;
+        int bgPos = (int)(-player.getPosition().x * 0.5) % width;
 
         // Draw three copies of the background to ensure smooth scrolling
         g.drawImage(background, bgPos, 0, width, height, this);
@@ -88,63 +84,61 @@ public class GameView extends UserView implements StepListener {
             g.drawString("Esc - Exit", width - 210, 150);
         }
 
-        // Display current message from the game world
-        String message = gameWorld.getCurrentMessage();
-        if (message != null && !message.isEmpty()) {
-            // Draw a notification banner at the top center
-            FontMetrics metrics = g.getFontMetrics(new Font("Arial", Font.BOLD, 20));
-            int messageWidth = metrics.stringWidth(message) + 40;
-
-            g.setColor(new Color(50, 50, 200, 200));
-            g.fillRoundRect(width / 2 - messageWidth / 2, 30, messageWidth, 40, 10, 10);
-            g.setColor(Color.white);
-            g.setFont(new Font("Arial", Font.BOLD, 20));
-            getCentre();
-        }
-
         // Display game over message with improved styling
         if (gameWorld.isGameOver()) {
             // Semi-transparent overlay
             g.setColor(new Color(0, 0, 0, 180));
             g.fillRect(0, 0, width, height);
 
-            // Try to use the game over image if available
-            if (gameOverImage != null) {
-                g.drawImage(gameOverImage, width / 2 - 200, height / 2 - 150, 400, 300, this);
-            } else {
-                // Fallback to text
-                g.setColor(Color.red);
-                g.setFont(new Font("Arial", Font.BOLD, 60));
-                getCentre();
-            }
+            // Game over text
+            g.setColor(Color.red);
+            g.setFont(new Font("Arial", Font.BOLD, 60));
+            drawCenteredString(g, "GAME OVER", width/2, height/2 - 50);
 
             g.setFont(new Font("Arial", Font.BOLD, 30));
-            getCentre();
+            drawCenteredString(g, "Final Score: " + player.getScore(), width/2, height/2 + 20);
 
-            // Add additional stats
+            // Restart instructions
             g.setFont(new Font("Arial", Font.PLAIN, 20));
-            getCentre();
-
-            // Restart instructions with button-like appearance
-            g.setColor(new Color(200, 50, 50));
-            g.fillRoundRect(width / 2 - 100, height / 2 + 150, 200, 40, 10, 10);
-            g.setColor(Color.white);
-            g.setFont(new Font("Arial", Font.BOLD, 20));
-            getCentre();
+            drawCenteredString(g, "Press ESC to exit", width/2, height/2 + 80);
         }
 
         // Display level completed message
+        if (gameWorld.isLevelCompleted()) {
+            // Semi-transparent overlay
+            g.setColor(new Color(0, 0, 0, 180));
+            g.fillRect(0, 0, width, height);
 
+            // Victory text
+            g.setColor(Color.GREEN);
+            g.setFont(new Font("Arial", Font.BOLD, 60));
+            drawCenteredString(g, "LEVEL COMPLETED!", width/2, height/2 - 50);
 
+            g.setFont(new Font("Arial", Font.BOLD, 30));
+            drawCenteredString(g, "Final Score: " + player.getScore(), width/2, height/2 + 20);
+
+            // Restart instructions
+            g.setFont(new Font("Arial", Font.PLAIN, 20));
+            drawCenteredString(g, "Press ESC to exit", width/2, height/2 + 80);
+        }
+    }
+
+    // Helper method to draw centered strings
+    private void drawCenteredString(Graphics2D g, String text, int centerX, int centerY) {
+        FontMetrics metrics = g.getFontMetrics();
+        int x = centerX - (metrics.stringWidth(text) / 2);
+        int y = centerY - (metrics.getHeight() / 2) + metrics.getAscent();
+        g.drawString(text, x, y);
     }
 
     @Override
     public void preStep(StepEvent stepEvent) {
-
+        // Improved camera tracking with vertical movement
+        float y = Math.max(-5, Math.min(5, player.getPosition().y));
+        this.setCentre(new Vec2(player.getPosition().x, y));
     }
 
     @Override
     public void postStep(StepEvent stepEvent) {
-
     }
 }
