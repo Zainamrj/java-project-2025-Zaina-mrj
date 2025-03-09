@@ -1,11 +1,11 @@
 package game;
 
-import city.cs.engine.*;
-import org.jbox2d.common.Vec2;
+import city.cs.engine.UserView;
 
-import java.awt.*;
 import javax.swing.*;
+import java.awt.*;
 
+<<<<<<< HEAD
 public class GameView extends UserView implements StepListener {
 
     private Player player;
@@ -29,10 +29,20 @@ public class GameView extends UserView implements StepListener {
         ImageIcon originalIcon = new ImageIcon("data/Background.png");
         Image originalImage = originalIcon.getImage();
         background = originalImage.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+=======
+public class GameView extends UserView {
+    private Image backgroundImage;
+
+    public GameView(GameWorld world, int width, int height) {
+        super(world, width, height);
+        // Load the background image
+        backgroundImage = new ImageIcon("data/background.png").getImage();
+>>>>>>> parent of 84fc1aa (Changed the whole concept of game from maze as mazegame was too complex for this engine)
     }
 
     @Override
     protected void paintBackground(Graphics2D g) {
+<<<<<<< HEAD
         // Create a parallax scrolling effect with three copies of the background
         int bgPos = (int)(-player.getPosition().x * 0.5) % width;
 
@@ -40,10 +50,14 @@ public class GameView extends UserView implements StepListener {
         g.drawImage(background, bgPos, 0, width, height, this);
         g.drawImage(background, bgPos + width, 0, width, height, this);
         g.drawImage(background, bgPos - width, 0, width, height, this);
+=======
+        g.drawImage(backgroundImage, 0, 0, this.getWidth(), this.getHeight(), this);
+>>>>>>> parent of 84fc1aa (Changed the whole concept of game from maze as mazegame was too complex for this engine)
     }
 
     @Override
     protected void paintForeground(Graphics2D g) {
+<<<<<<< HEAD
         // Create a semi-transparent panel for the UI elements
         g.setColor(new Color(0, 0, 0, 150));
         g.fillRect(10, 10, 200, 180);
@@ -142,3 +156,11 @@ public class GameView extends UserView implements StepListener {
     public void postStep(StepEvent stepEvent) {
     }
 }
+=======
+    }
+
+    @Override
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);}
+}
+>>>>>>> parent of 84fc1aa (Changed the whole concept of game from maze as mazegame was too complex for this engine)
