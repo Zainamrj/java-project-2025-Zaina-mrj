@@ -18,7 +18,7 @@ public class Game {
         GameView view = new GameView(world, 1000, 800);
 
         // Create controller and attach it to the player
-        Controller controller = new Controller(world.getPlayer1());
+        Controller controller = new Controller(world.getPlayer());
         view.addKeyListener(controller);
         view.setFocusable(true);
         view.requestFocusInWindow();

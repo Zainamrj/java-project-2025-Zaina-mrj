@@ -9,9 +9,9 @@ public class Controller implements KeyListener {
     private static final float JUMP_FORCE = 12;
     private static boolean isShiftPressed = false;
     private final float SPRINT_MULTIPLIER = 2.0f;
-    private final Player1 player;
+    private final Player player;
 
-    public Controller(Player1 player) {
+    public Controller(Player player) {
         this.player = player;
     }
 
@@ -43,6 +43,10 @@ public class Controller implements KeyListener {
             case KeyEvent.VK_RIGHT:
                 player.startWalking(speed);
                 break;
+            case KeyEvent.VK_S:
+                player.shoot();
+                break;
+
         }
     }
 

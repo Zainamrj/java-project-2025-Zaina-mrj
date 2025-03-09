@@ -1,49 +1,88 @@
 package game;
-import city.cs.engine.*;
-import city.cs.engine.Shape;
-import org.jbox2d.common.Vec2;
-import city.cs.engine.World;
 
-import java.awt.*;
-import java.util.List;
+import city.cs.engine.*;
+
+import javax.swing.Timer;
+import org.jbox2d.common.Vec2;
+
 
 
 public class GameWorld extends World {
-    private Player1 player1;
-    private Maze maze;
-
-    public static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    public static final int SCREEN_WIDTH = (int) SCREEN_SIZE.getWidth();
-    public static final int SCREEN_HEIGHT = (int) SCREEN_SIZE.getHeight();
-    public static final int GRID_WIDTH = 25;
-    public static final int GRID_HEIGHT = 20;
-    public static final float CELL_SIZE = SCREEN_WIDTH / GRID_WIDTH;
-
+    private Player player;
     public GameWorld() {
         super();
-        this.setGravity(10);
 
-        World world = new World();
+        //Ground
+        Shape shape = new BoxShape(2000,0.5f);
+        StaticBody ground = new StaticBody(this,shape);
+        ground.setPosition(new Vec2(0f,-12f));
 
-        // make the ground
-        Shape shape = new BoxShape(24.5f, 1f);
-        StaticBody ground = new StaticBody(this, shape);
-        ground.setPosition(new Vec2(0f, -18.7f));
+        //Platform
+        Shape platformShape = new BoxShape(3.5f, 0.5f);
+        StaticBody platform1 = new StaticBody(this, platformShape);
+        platform1.setPosition(new Vec2(0, -5f));
 
-        // make the character
-        player1 = new Player1(this);
-        player1.setPosition(new Vec2(0, 0));
-        this.getDynamicBodies();
 
-        maze = new Maze(this); // Initialize maze
-        maze.createMaze();  // call the create maze to display
-        this.getDynamicBodies();
+        //Platform 2
+        StaticBody platform2 = new StaticBody(this, platformShape);
+        platform2.setPosition(new Vec2(8, 0f));
+
+        //Platform 3
+        StaticBody platform3 = new StaticBody(this, platformShape);
+        platform3.setPosition(new Vec2(16, -5f));
+
+        StaticBody platform4 = new StaticBody(this, platformShape);
+        platform4.setPosition(new Vec2(40, -6f));
+
+        StaticBody platform5 = new StaticBody(this, platformShape);
+        platform5.setPosition(new Vec2(50, -1f));
+
+        StaticBody platform6 = new StaticBody(this, platformShape);
+        platform6.setPosition(new Vec2(60, 0f));
+
+
+
+
+        //Player
+        this.player = new Player(this);
+        player.setPosition(new Vec2(3,-9f));
+
+
+
+        //Coins
+        float playerX = 3;
+        float coinY = -10f;
+        float[] berryOffsets = {-6, 20, 60, 80, 90, 100};
+
+        for (float offset : berryOffsets) {
+            Pickup berry = new Pickup(this);
+            berry.setPosition(new Vec2(playerX + offset, coinY));
+            berry.setGravityScale(0);
+        }
+
+
+        //Recover
+        Recovery live1 = new Recovery(this);
+        live1.setPosition(new Vec2(1,-4f));
+        live1.setGravityScale(0);
+
+        //Enemy
+        Enemy enemy = new Enemy(this);
+        enemy.setPosition(new Vec2(10, -9));
+
+        Enemy enemy2 = new Enemy(this);
+        enemy2.setPosition(new Vec2(40, -9));
+
+        //Timer timer = new Timer(10000, new TimerHandler(this));
+        //timer.setInitialDelay(100);
+        //timer.start();
+
+        //Lift lift = new Lift(this,59 );
+        //lift.setPosition(new Vec2(10, -2));
+
 
     }
-    // In GameWorld.java
-    public Player1 getPlayer1() {
-        return player1;
+    public Player getPlayer() {
+        return player;
     }
-
-
 }
