@@ -66,7 +66,7 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
     @Override
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Player player) { player.loseLives(); }
-        else if (e.getOtherBody() instanceof Bullet) {
+        else if (e.getOtherBody() instanceof Boost) {
             health--;
             if (health <= 0) { this.destroy(); e.getOtherBody().destroy(); }
             else { e.getOtherBody().destroy(); }
