@@ -64,7 +64,7 @@ public class Controller implements KeyListener {
                 leftPressed = true;
                 rightPressed = false; // Prioritize latest direction
                 if (debug) System.out.println("Left key pressed - walking left");
-                player.flipHorizontal(false); // Face left
+                player.flipImage(false); // Face left
                 updatePlayerSpeed();
                 break;
             case KeyEvent.VK_RIGHT:
@@ -72,12 +72,10 @@ public class Controller implements KeyListener {
                 rightPressed = true;
                 leftPressed = false; // Prioritize latest direction
                 if (debug) System.out.println("Right key pressed - walking right");
-                player.flipHorizontal(true); // Face right
+                player.flipImage(true); // Face right
                 updatePlayerSpeed();
                 break;
             case KeyEvent.VK_S:
-            case KeyEvent.VK_CONTROL:
-                if (debug) System.out.println("Shoot key pressed - shooting");
                 player.shoot();
                 break;
             case KeyEvent.VK_B:
@@ -118,7 +116,7 @@ public class Controller implements KeyListener {
                 leftPressed = false;
                 if (rightPressed) {
                     // If right is still pressed, keep moving right
-                    player.flipHorizontal(true);
+                    player.flipImage(true);
                     updatePlayerSpeed();
                 } else {
                     player.stopWalking();
@@ -129,7 +127,7 @@ public class Controller implements KeyListener {
                 rightPressed = false;
                 if (leftPressed) {
                     // If left is still pressed, keep moving left
-                    player.flipHorizontal(false);
+                    player.flipImage(false);
                     updatePlayerSpeed();
                 } else {
                     player.stopWalking();

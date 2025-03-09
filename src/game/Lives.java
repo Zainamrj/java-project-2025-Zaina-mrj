@@ -1,6 +1,6 @@
 package game;
-
 import city.cs.engine.*;
+import org.jbox2d.common.Vec2;
 
 public class Lives extends Boost {
     public Lives(World world) {
@@ -11,9 +11,8 @@ public class Lives extends Boost {
     @Override
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Player player) {
-            player.addLives();
+            player.getLives();
             this.destroy();
-
         }
     }
 }
