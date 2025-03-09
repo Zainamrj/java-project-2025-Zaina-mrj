@@ -9,10 +9,7 @@ public class Boost extends DynamicBody implements CollisionListener, StepListene
     public Boost(World world) {
         super(world);
         Shape shape = new CircleShape(0.4f);
-        SolidFixture fixture = new SolidFixture(this, shape);
-        fixture.setFriction(0.2f);
-        fixture.setRestitution(0.1f);
-        fixture.setDensity(0.3f);
+        new SolidFixture(this, shape).setDensity(0.3f);
         addImage(new BodyImage("data/boost.png", 1.8f));
         addCollisionListener(this);
         lifetime = 0;
@@ -30,9 +27,7 @@ public class Boost extends DynamicBody implements CollisionListener, StepListene
     @Override
     public void preStep(StepEvent stepEvent) {
         lifetime++;
-        if (lifetime > 500) {
-            this.destroy();
-        }
+        if (lifetime > 500) this.destroy();
         this.applyForce(new Vec2(0, 0.4f));
     }
 

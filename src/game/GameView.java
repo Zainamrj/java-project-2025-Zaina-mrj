@@ -2,64 +2,87 @@ package game;
 
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
+
 import java.awt.*;
 import javax.swing.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
-public class GameView extends UserView implements StepListener {
+
+public class GameView extends UserView implements StepListener{
+
     private Player player;
-    private GameWorld gameWorld;
-    private int width, height;
-    private Image background;
-    private Image heartIcon = new ImageIcon("data/heart.png").getImage();
-    private Image coinIcon = new ImageIcon("data/moneybag.png").getImage();
-    private Image bulletIcon = new ImageIcon("data/bullet.png").getImage();
 
-    public GameView(GameWorld world, int width, int height) {
-        super(world, width, height);
-        this.gameWorld = world;
-        this.player = world.getPlayer();
-        this.width = width;
-        this.height = height;
-        world.addStepListener(this);
+    private Image background = new ImageIcon("data/Background.png").getImage();
+    private Image heartIcon = new ImageIcon("data/Heart.png").getImage();
+    private Image berryIconIcon = new ImageIcon("data/Berries.png").getImage();
 
-        ImageIcon originalIcon = new ImageIcon("data/Background.png");
-        background = originalIcon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
 
-        this.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mousePressed(MouseEvent e) {
-                requestFocusInWindow();
-            }
-        });
+    // constructor
+    public GameView(World w, int wi, int hi) {
+        super(w, wi, hi);
+        this.player = player;
+        w.addStepListener(this);
+
     }
 
+
+
+    // ovverides the superclass method to draw a background form an image
     @Override
     protected void paintBackground(Graphics2D g) {
-        int bgPos = (int) (-player.getPosition().x * 0.5) % width;
-        g.drawImage(background, bgPos, 0, width, height, this);
-        g.drawImage(background, bgPos + width, 0, width, height, this);
-        g.drawImage(background, bgPos - width, 0, width, height, this);
+        g.drawImage(background, 0 - (int)player.getPosition().x, 0, this);
+        g.drawImage(background, background.getWidth(this) - (int)player.getPosition().x, 0, this);
+        g.drawImage(background, 2* background.getWidth(this) - (int)player.getPosition().x, 0, this);
+
     }
 
     @Override
-    protected void paintForeground(Graphics2D g) {
-        g.setColor(new Color(0, 0, 0, 150));
-        g.fillRect(10, 10, 200, 180);
-
+    protected void paintForeground (Graphics2D g){
         g.setColor(Color.white);
         g.setFont(new Font("Arial", Font.PLAIN, 20));
-        g.drawString("Score: " + player.getScore(), 20, 40);
-        g.drawString("Lives: " + player.getLives(), 20, 70);
-        g.drawString("Boost: " + player.getBoost(), 20, 100);
-        g.drawString("Bullets: " + player.getBullets(), 20, 130);
-        g.drawString("Time: " + gameWorld.getTimeRemaining(), 20, 160);
+        g.drawString("Berries:" + player.getBerries(), 20, 40);
+        g.drawString("Lives:" + player.getLives(), 20, 60);
+        g.drawString("Powerups:" + player.getPowerups(), 20, 80);
+
+
+
+        int heartSize = 30;
+        for (int i = 0; i < player.getLives(); i++)
+        {g.drawImage(heartIcon, 20+ (i * (heartSize + 5)), 90, heartSize, heartSize, this);}
+
+        int berrySize = 30;
+        for (int i = 0; i < player.getBerries(); i++)
+        {g.drawImage(berryIconIcon, 30+ (i * (berrySize + 5)), 120, berrySize, berrySize, this);}
+
+        if (player.getLives() == 0){
+            g.setColor(Color.red);
+            g.setFont(new Font("Arial", Font.BOLD, 20));
+            g.drawString("Game Over",150,200);
+            getWorld().stop();
+        }
+
+        if (player.isLevelCompleted()) {
+            g.setColor(Color.GREEN);
+            g.setFont(new Font("Arial", Font.BOLD, 30));
+            g.drawString("Congratulations! Level Completed!", 150, 200);
+            getWorld().stop();
+
+        }
+
+
+
+
+    }
+
+
+    @Override
+    public void preStep(StepEvent stepEvent) {
+        float y = this.getCentre().y;
+        this.setCentre(new Vec2(player.getPosition().x,y));
+
     }
 
     @Override
-    public void preStep(StepEvent stepEvent) {}
+    public void postStep(StepEvent stepEvent) {
 
-    @Override
-    public void postStep(StepEvent stepEvent) {}
+    }
 }

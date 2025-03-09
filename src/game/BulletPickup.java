@@ -13,7 +13,7 @@ public class BulletPickup extends DynamicBody implements CollisionListener {
     @Override
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Player player) {
-            player.addBullet();
+            player.addBullets();
             this.destroy();
         }
     }
