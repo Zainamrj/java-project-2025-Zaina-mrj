@@ -15,7 +15,7 @@ public class Game {
     public Game() {
         world = new GameWorld();
         view = new GameView(world, 1000, 800);
-        controller = new Controller(world.getPlayer());
+        controller = new Controller(world.getPlayer(), world);
 
         frame = new JFrame("Maze Game");
         frame.add(view);

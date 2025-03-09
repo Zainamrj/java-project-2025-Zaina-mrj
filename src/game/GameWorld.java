@@ -5,22 +5,22 @@ import javax.swing.Timer;
 import org.jbox2d.common.Vec2;
 
 public class GameWorld extends World {
-    private final Player player;
+    private Player player;
     private boolean gameOver = false;
-    private final Timer timer;
+    private boolean levelCompleted = false;
+    private Timer timer;
 
     public GameWorld() {
         super();
         this.setGravity(9.8f);
-
-        Shape shape = new BoxShape(2000, 0.5f);
-        StaticBody ground = new StaticBody(this, shape);
-        ground.setPosition(new Vec2(0f, -12f));
-
         this.player = new Player(this);
         player.setPosition(new Vec2(3, -9f));
 
-        timer = new Timer(1000, e -> System.out.println("Game running..."));
+        timer = new Timer(1000, e -> {
+            if (!gameOver) {
+                System.out.println("Time left: " + getTimeRemaining());
+            }
+        });
         timer.start();
     }
 
@@ -34,12 +34,17 @@ public class GameWorld extends World {
 
     public void setGameOver(boolean gameOver) {
         this.gameOver = gameOver;
-        if (gameOver) timer.stop();
+        if (gameOver) {
+            timer.stop();
+        }
     }
 
-
-    public Timer getTimeRemaining() {
-        return timer;
+    public int getTimeRemaining() {
+        return timer.getDelay();
     }
+
+    public void endGame(boolean b) {
+    }
+
+    
 }
-
