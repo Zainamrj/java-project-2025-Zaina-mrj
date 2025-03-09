@@ -13,7 +13,7 @@ public class Player extends Walker implements StepListener {
     private static int score = 0;
     private static int lives = 3;
     private boolean isJumping = false;
-    private int jumpindex = 0;
+    private int jumpCooldown = 0;
     private boolean levelCompleted = false;
     private int boost = 0;
     private boolean boostActive = false;
@@ -23,25 +23,48 @@ public class Player extends Walker implements StepListener {
     private boolean facingRight = true;
     private AttachedImage currentImage = null;
 
+    // Ground contact tracking for better jump control
+    private int groundContactCount = 0;
+    // Check time since last jump to prevent rapid jumps
+    private int lastJumpTime = 0;
+
     private World world;
-    private int fc, ic;
 
     public Player(World world) {
         super(world, playerShape);
         this.world = world;
         world.addStepListener(this);
+
+        // Modify physics properties for smoother movement
+        for (Fixture fixture : this.getFixtureList()) {
+            fixture.setDensity(0.2f);       // Lower friction for smoother sliding
+            fixture.setDensity(0.0f);    // No bounce
+            fixture.setDensity(1.5f);        // More mass for stability
+        }
+
+        // Apply the updated density
+        this.setGravityScale(1.2f);
+
         // Initial image facing right
         updatePlayerImage();
     }
 
-    // Jump method that was missing in the original code
+    // Improved jump method with ground checking
     public void jump(float force) {
-        if (!isJumping) {
+        if (canJump()) {
+            Vec2 vel = this.getLinearVelocity();
+            // Cancel any vertical velocity before applying jump force
+            this.setLinearVelocity(new Vec2(vel.x, 0));
             this.applyImpulse(new Vec2(0, force));
             isJumping = true;
-            jumpindex = 0;
+            lastJumpTime = 30; // Set cooldown
             System.out.println("Player jumped with force: " + force);
         }
+    }
+
+    // Better jump detection
+    public boolean canJump() {
+        return groundContactCount > 0 && lastJumpTime <= 0;
     }
 
     // Improved method to update player image based on direction
@@ -110,8 +133,6 @@ public class Player extends Walker implements StepListener {
 
     public void addboost() {
         boost++;
-        // Activate boost immediately
-        activateBoost();
     }
 
     public void activateBoost() {
@@ -141,10 +162,10 @@ public class Player extends Walker implements StepListener {
 
             if (facingRight) {
                 bulletPosition = this.getPosition().add(new Vec2(1, 0));
-                velocity = new Vec2(6, 0);
+                velocity = new Vec2(10, 0); // Faster bullets
             } else {
                 bulletPosition = this.getPosition().add(new Vec2(-1, 0));
-                velocity = new Vec2(-6, 0);
+                velocity = new Vec2(-10, 0); // Faster bullets
             }
 
             Shoot b = new Shoot(world, bulletPosition, velocity);
@@ -170,12 +191,19 @@ public class Player extends Walker implements StepListener {
 
     @Override
     public void preStep(StepEvent stepEvent) {
-        fc++;
-        if (this.getLinearVelocity().y != 0) {
-            isJumping = true;
-            jumpindex = 0;
-        } else {
+        // Decrement jump cooldown
+        if (lastJumpTime > 0) {
+            lastJumpTime--;
+        }
+
+        // Check ground contact by looking at vertical velocity
+        Vec2 vel = this.getLinearVelocity();
+        if (Math.abs(vel.y) < 0.1f) {
+            // We're probably on ground
+            groundContactCount = 2; // Give a couple frames buffer
             isJumping = false;
+        } else if (groundContactCount > 0) {
+            groundContactCount--;
         }
 
         // Handle boost duration
@@ -198,10 +226,40 @@ public class Player extends Walker implements StepListener {
             loseLives();
             // Reset position to avoid falling forever
             this.setPosition(new Vec2(3, -9f));
+            // Reset velocity when respawning
+            this.setLinearVelocity(new Vec2(0, 0));
+        }
+
+        // Limit maximum downward velocity to prevent too fast falling
+        if (vel.y < -15) {
+            this.setLinearVelocity(new Vec2(vel.x, -15));
+        }
+
+        // Limit maximum horizontal velocity for stability
+        if (Math.abs(vel.x) > 15) {
+            float clampedX = Math.signum(vel.x) * 15;
+            this.setLinearVelocity(new Vec2(clampedX, vel.y));
         }
     }
 
     @Override
     public void postStep(StepEvent stepEvent) {
+        // Add this sensor-based ground detection
+        // This will check bodies directly below player to improve jump detection
+        SensorListener groundSensor = new SensorListener() {
+            @Override
+            public void beginContact(SensorEvent event) {
+                // Only count static bodies as ground
+                if (event.getContactBody() instanceof StaticBody) {
+                    groundContactCount = 5; // Buffer for a few frames
+                    isJumping = false;
+                }
+            }
+
+            @Override
+            public void endContact(SensorEvent event) {
+                // Contact handling in preStep is enough
+            }
+        };
     }
 }

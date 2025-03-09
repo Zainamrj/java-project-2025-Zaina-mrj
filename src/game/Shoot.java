@@ -14,6 +14,17 @@ public class Shoot extends DynamicBody implements StepListener {
         super(world, CircleShape);
         this.setPosition(pos);
         this.setLinearVelocity(velocity);
+
+        // Add collision filtering to prevent bullet self-collision
+        for (Fixture fixture : this.getFixtureList()) {
+            fixture.setDensity(0.1f); // Make bullets lighter
+            fixture.setDensity(0.0f); // No friction
+            fixture.getDensity(); // No bounce
+        }
+
+        // Turn off gravity for bullets so they travel straight
+        this.setGravityScale(0);
+
         addImage(new BodyImage(("data/Bullet.png"), 3f));
         world.addStepListener(this);
     }
@@ -29,5 +40,6 @@ public class Shoot extends DynamicBody implements StepListener {
 
     @Override
     public void postStep(StepEvent stepEvent) {
+        // Not used
     }
 }

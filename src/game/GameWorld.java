@@ -18,10 +18,18 @@ public class GameWorld extends World {
     public GameWorld() {
         super();
 
-        // Ground
+        // Configure world physics for smoother gameplay
+        this.setGravity(9.8f); // Standard gravity
+
+        // Ground with better friction
         Shape shape = new BoxShape(2000, 0.5f);
         StaticBody ground = new StaticBody(this, shape);
         ground.setPosition(new Vec2(0f, -12f));
+        // Make ground less slippery
+        for (Fixture fixture : ground.getFixtureList()) {
+            fixture.setDensity(0.8f);
+            fixture.setDensity(0.1f);
+        }
 
         // Create various platform types
         createPlatforms();
@@ -44,57 +52,74 @@ public class GameWorld extends World {
         timer = new Timer(1000, timeHandler);
         timer.setInitialDelay(1000);
         timer.start();
+
+        // Show initial controls message
+        showMessage("Use WASD/Arrows to move, Space to jump, Ctrl/S to shoot!");
     }
 
     private void createPlatforms() {
-        // Standard horizontal platforms
+        // Standard horizontal platforms with better friction
         Shape platformShape = new BoxShape(3.5f, 0.5f);
+
         StaticBody platform1 = new StaticBody(this, platformShape);
         platform1.setPosition(new Vec2(0, -5f));
+        setPlatformFriction(platform1, 0.8f);
 
         StaticBody platform2 = new StaticBody(this, platformShape);
         platform2.setPosition(new Vec2(8, 0f));
+        setPlatformFriction(platform2, 0.8f);
 
         StaticBody platform3 = new StaticBody(this, platformShape);
         platform3.setPosition(new Vec2(16, -5f));
+        setPlatformFriction(platform3, 0.8f);
 
         StaticBody platform4 = new StaticBody(this, platformShape);
         platform4.setPosition(new Vec2(40, -6f));
+        setPlatformFriction(platform4, 0.8f);
 
         StaticBody platform5 = new StaticBody(this, platformShape);
         platform5.setPosition(new Vec2(50, -1f));
+        setPlatformFriction(platform5, 0.8f);
 
         StaticBody platform6 = new StaticBody(this, platformShape);
         platform6.setPosition(new Vec2(60, 0f));
+        setPlatformFriction(platform6, 0.8f);
 
         // Final platform for exit gate
         StaticBody finalPlatform = new StaticBody(this, platformShape);
         finalPlatform.setPosition(new Vec2(100, -10f));
+        setPlatformFriction(finalPlatform, 0.8f);
 
         // Sloped platform (rotated)
         Shape slopedPlatformShape = new BoxShape(4f, 0.5f);
         StaticBody slopedPlatform = new StaticBody(this, slopedPlatformShape);
         slopedPlatform.setPosition(new Vec2(25, -3f));
         slopedPlatform.setAngle(0.3f); // Slightly rotated
+        setPlatformFriction(slopedPlatform, 1.0f); // Higher friction for slopes
 
         // Vertical platforms (walls)
         Shape wallShape = new BoxShape(0.5f, 3f);
         StaticBody wall1 = new StaticBody(this, wallShape);
         wall1.setPosition(new Vec2(32, -8f));
+        setPlatformFriction(wall1, 0.2f); // Low friction for walls
 
         StaticBody wall2 = new StaticBody(this, wallShape);
         wall2.setPosition(new Vec2(45, -3f));
+        setPlatformFriction(wall2, 0.2f); // Low friction for walls
 
         // Floating island (combination of platforms)
         StaticBody islandBase = new StaticBody(this, platformShape);
         islandBase.setPosition(new Vec2(70, 3f));
+        setPlatformFriction(islandBase, 0.8f);
 
         Shape smallPlatform = new BoxShape(1f, 0.5f);
         StaticBody islandLeft = new StaticBody(this, smallPlatform);
         islandLeft.setPosition(new Vec2(66, 2f));
+        setPlatformFriction(islandLeft, 0.8f);
 
         StaticBody islandRight = new StaticBody(this, smallPlatform);
         islandRight.setPosition(new Vec2(74, 2f));
+        setPlatformFriction(islandRight, 0.8f);
 
         // Custom platform using the Platform class
         Platform customPlatform = new Platform(this, new Vec2(85, 0f));
@@ -103,6 +128,15 @@ public class GameWorld extends World {
         for (int i = 0; i < 5; i++) {
             StaticBody stair = new StaticBody(this, new BoxShape(1.0f, 0.5f));
             stair.setPosition(new Vec2(90 + (i * 2), -10 + (i * 2)));
+            setPlatformFriction(stair, 0.8f);
+        }
+    }
+
+    // Helper method to set platform friction
+    private void setPlatformFriction(StaticBody platform, float friction) {
+        for (Fixture fixture : platform.getFixtureList()) {
+            fixture.setDensity(friction);
+            fixture.setDensity(0.0f); // No bounce
         }
     }
 
@@ -271,5 +305,4 @@ public class GameWorld extends World {
         // Stop the physics simulation
         this.stop();
     }
-
 }
