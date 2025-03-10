@@ -6,7 +6,7 @@ import java.awt.event.*;
 
 public class Controller implements KeyListener {
     private static final float WALKING_SPEED = 4;
-    private static final float JUMP_FORCE = 12;
+    private static final float JUMP_FORCE = 100;
     private boolean isShiftPressed = false;
     private final float SPRINT_MULTIPLIER = 2.0f;
     private final Player player;
@@ -54,17 +54,18 @@ public class Controller implements KeyListener {
             case KeyEvent.VK_W:
                 upPressed = true;
                 // Only jump if player is on ground
-                if (player.canJump()) {
-                    if (debug) System.out.println("Jump key pressed - jumping");
+                /*if (player.canJump()) {
+                    System.out.println("Jump key pressed - jumping");
                     player.jump(JUMP_FORCE);
-                }
+                } */
+                player.jump(80);
                 break;
             case KeyEvent.VK_LEFT:
             case KeyEvent.VK_A:
                 leftPressed = true;
                 rightPressed = false; // Prioritize latest direction
                 if (debug) System.out.println("Left key pressed - walking left");
-                player.flipImage(false); // Face left
+                player.flipHorizontal(false); // Face left
                 updatePlayerSpeed();
                 break;
             case KeyEvent.VK_RIGHT:
@@ -72,10 +73,12 @@ public class Controller implements KeyListener {
                 rightPressed = true;
                 leftPressed = false; // Prioritize latest direction
                 if (debug) System.out.println("Right key pressed - walking right");
-                player.flipImage(true); // Face right
+                player.flipHorizontal(true); // Face right
                 updatePlayerSpeed();
                 break;
             case KeyEvent.VK_S:
+            case KeyEvent.VK_CONTROL:
+                if (debug) System.out.println("Shoot key pressed - shooting");
                 player.shoot();
                 break;
             case KeyEvent.VK_B:
@@ -116,7 +119,7 @@ public class Controller implements KeyListener {
                 leftPressed = false;
                 if (rightPressed) {
                     // If right is still pressed, keep moving right
-                    player.flipImage(true);
+                    player.flipHorizontal(true);
                     updatePlayerSpeed();
                 } else {
                     player.stopWalking();
@@ -127,7 +130,7 @@ public class Controller implements KeyListener {
                 rightPressed = false;
                 if (leftPressed) {
                     // If left is still pressed, keep moving left
-                    player.flipImage(false);
+                    player.flipHorizontal(false);
                     updatePlayerSpeed();
                 } else {
                     player.stopWalking();

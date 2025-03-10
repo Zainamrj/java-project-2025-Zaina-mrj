@@ -18,7 +18,7 @@ public class Powerups extends DynamicBody implements CollisionListener, StepList
         fixture.setDensity(0.3f);
 
 
-        addImage(new BodyImage("data/Orb.png", 1.8f));
+        addImage(new BodyImage("data/health.png", 1.8f));
         addCollisionListener(this);
 
 

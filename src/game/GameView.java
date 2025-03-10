@@ -1,7 +1,9 @@
 package game;
 
+import city.cs.engine.StepEvent;
+import city.cs.engine.StepListener;
 import city.cs.engine.UserView;
-
+import org.jbox2d.common.Vec2;
 
 import javax.swing.*;
 import java.awt.*;
@@ -17,6 +19,7 @@ public class GameView extends UserView implements StepListener {
     private Image heartIcon = new ImageIcon("data/heart.png").getImage();
     private Image coinIcon = new ImageIcon("data/moneybag.png").getImage();
     private Image bulletIcon = new ImageIcon("data/bullet.png").getImage();
+    private Image backgroundImage = new ImageIcon("data/Background.png").getImage();
 
     public GameView(GameWorld world, int width, int height) {
         super(world, width, height);
@@ -30,35 +33,26 @@ public class GameView extends UserView implements StepListener {
         ImageIcon originalIcon = new ImageIcon("data/Background.png");
         Image originalImage = originalIcon.getImage();
         background = originalImage.getScaledInstance(width, height, Image.SCALE_SMOOTH);
-=======
-public class GameView extends UserView {
-    private Image backgroundImage;
-
-    public GameView(GameWorld world, int width, int height) {
-        super(world, width, height);
-        // Load the background image
-        backgroundImage = new ImageIcon("data/background.png").getImage();
->>>>>>> parent of 84fc1aa (Changed the whole concept of game from maze as mazegame was too complex for this engine)
     }
+
 
     @Override
     protected void paintBackground(Graphics2D g) {
-<<<<<<< HEAD
+
         // Create a parallax scrolling effect with three copies of the background
-        int bgPos = (int)(-player.getPosition().x * 0.5) % width;
+        int bgPos = (int) (-player.getPosition().x * 0.5) % width;
 
         // Draw three copies of the background to ensure smooth scrolling
         g.drawImage(background, bgPos, 0, width, height, this);
         g.drawImage(background, bgPos + width, 0, width, height, this);
         g.drawImage(background, bgPos - width, 0, width, height, this);
-=======
-        g.drawImage(backgroundImage, 0, 0, this.getWidth(), this.getHeight(), this);
->>>>>>> parent of 84fc1aa (Changed the whole concept of game from maze as mazegame was too complex for this engine)
+
+        //g.drawImage(backgroundImage, 0, 0, this.getWidth(), this.getHeight(), this);
     }
 
     @Override
     protected void paintForeground(Graphics2D g) {
-<<<<<<< HEAD
+
         // Create a semi-transparent panel for the UI elements
         g.setColor(new Color(0, 0, 0, 150));
         g.fillRect(10, 10, 200, 180);
@@ -69,7 +63,7 @@ public class GameView extends UserView {
         g.drawString("Lives: " + player.getLives(), 20, 70);
         g.drawString("Boost: " + player.getBoost(), 20, 100);
         g.drawString("Bullets: " + player.getBullets(), 20, 130);
-        g.drawString("Time: " + gameWorld.getTimeRemaining(), 20, 160);
+
 
         // Draw bullets icons
         int bulletSize = 20;
@@ -83,21 +77,6 @@ public class GameView extends UserView {
             g.drawImage(heartIcon, 100 + (i * (heartSize - 5)), 60, heartSize, heartSize, this);
         }
 
-        // Controls help (only shown for the first 10 seconds)
-        if (gameWorld.getTimeRemaining() > 110) {
-            g.setColor(new Color(255, 255, 200, 200));
-            g.fillRect(width - 220, 10, 210, 180);
-            g.setColor(Color.black);
-            g.setFont(new Font("Arial", Font.BOLD, 16));
-            g.drawString("Controls:", width - 210, 30);
-            g.setFont(new Font("Arial", Font.PLAIN, 14));
-            g.drawString("WASD/Arrows - Move", width - 210, 50);
-            g.drawString("Space/Up - Jump", width - 210, 70);
-            g.drawString("Ctrl/S - Shoot", width - 210, 90);
-            g.drawString("B - Use Boost", width - 210, 110);
-            g.drawString("P - Pause", width - 210, 130);
-            g.drawString("Esc - Exit", width - 210, 150);
-        }
 
         // Display game over message with improved styling
         if (gameWorld.isGameOver()) {
@@ -108,14 +87,14 @@ public class GameView extends UserView {
             // Game over text
             g.setColor(Color.red);
             g.setFont(new Font("Arial", Font.BOLD, 60));
-            drawCenteredString(g, "GAME OVER", width/2, height/2 - 50);
+            drawCenteredString(g, "GAME OVER", width / 2, height / 2 - 50);
 
             g.setFont(new Font("Arial", Font.BOLD, 30));
-            drawCenteredString(g, "Final Score: " + player.getScore(), width/2, height/2 + 20);
+            drawCenteredString(g, "Final Score: " + player.getScore(), width / 2, height / 2 + 20);
 
             // Restart instructions
             g.setFont(new Font("Arial", Font.PLAIN, 20));
-            drawCenteredString(g, "Press ESC to exit", width/2, height/2 + 80);
+            drawCenteredString(g, "Press ESC to exit", width / 2, height / 2 + 80);
         }
 
         // Display level completed message
@@ -127,14 +106,14 @@ public class GameView extends UserView {
             // Victory text
             g.setColor(Color.GREEN);
             g.setFont(new Font("Arial", Font.BOLD, 60));
-            drawCenteredString(g, "LEVEL COMPLETED!", width/2, height/2 - 50);
+            drawCenteredString(g, "LEVEL COMPLETED!", width / 2, height / 2 - 50);
 
             g.setFont(new Font("Arial", Font.BOLD, 30));
-            drawCenteredString(g, "Final Score: " + player.getScore(), width/2, height/2 + 20);
+            drawCenteredString(g, "Final Score: " + player.getScore(), width / 2, height / 2 + 20);
 
             // Restart instructions
             g.setFont(new Font("Arial", Font.PLAIN, 20));
-            drawCenteredString(g, "Press ESC to exit", width/2, height/2 + 80);
+            drawCenteredString(g, "Press ESC to exit", width / 2, height / 2 + 80);
         }
     }
 
@@ -156,12 +135,9 @@ public class GameView extends UserView {
     @Override
     public void postStep(StepEvent stepEvent) {
     }
-}
-=======
-    }
 
     @Override
     public void paintComponent(Graphics g) {
-        super.paintComponent(g);}
+        super.paintComponent(g);
+    }
 }
-

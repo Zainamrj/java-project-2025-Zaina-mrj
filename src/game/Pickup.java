@@ -13,7 +13,7 @@ public class Pickup extends DynamicBody implements CollisionListener {
         fixture.setRestitution(0.2f);
         fixture.setDensity(1.0f);
 
-        addImage(new BodyImage("data/moneybag.gif", 1.8f));
+        addImage(new BodyImage("data/moneybag.png", 1.8f));
 
         addCollisionListener(this);
     }
@@ -21,9 +21,8 @@ public class Pickup extends DynamicBody implements CollisionListener {
     @Override
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Player player) {
-            player.addCoins();
+            player.addScore(10); // Add 10 points to score instead of just counting coins
             this.destroy();
-
         }
     }
 }
