@@ -58,7 +58,7 @@ public class Controller implements KeyListener {
                     System.out.println("Jump key pressed - jumping");
                     player.jump(JUMP_FORCE);
                 } */
-                player.jump(80);
+                player.jump(90);
                 break;
             case KeyEvent.VK_LEFT:
             case KeyEvent.VK_A:

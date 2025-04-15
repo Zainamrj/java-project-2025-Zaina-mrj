@@ -14,7 +14,6 @@ public class Player extends Walker implements StepListener {
     private static int lives = 3;
     private boolean isJumping = false;
     private int jumpCooldown = 0;
-    private boolean levelCompleted = false;
     private int boost = 0;
     private boolean boostActive = false;
     private int boostDuration = 0;
@@ -23,7 +22,7 @@ public class Player extends Walker implements StepListener {
     private boolean facingRight = true;
     private AttachedImage currentImage = null;
     private int powerups = 0;
-    private int jumps =0;
+    private int jumps = 0;
 
     // Ground contact tracking for better jump control
     private int groundContactCount = 0;
@@ -39,8 +38,6 @@ public class Player extends Walker implements StepListener {
 
         // Modify physics properties for smoother movement
         for (Fixture fixture : this.getFixtureList()) {
-            fixture.setDensity(0.2f);       // Lower friction for smoother sliding
-            fixture.setDensity(0.0f);    // No bounce
             fixture.setDensity(1.5f);        // More mass for stability
         }
 
@@ -69,7 +66,7 @@ public class Player extends Walker implements StepListener {
                 // Contact handling in preStep is enough
             }
         };
-        Sensor sensor = new Sensor(this,playerShape);
+        Sensor sensor = new Sensor(this, playerShape);
         sensor.addSensorListener(groundSensor);
     }
 
@@ -128,7 +125,7 @@ public class Player extends Walker implements StepListener {
         score += points;
         // Check if player has enough score to win
         if (world instanceof GameWorld) {
-            ((GameWorld)world).checkWinCondition();
+            ((GameWorld) world).checkWinCondition();
         }
     }
 
@@ -147,7 +144,7 @@ public class Player extends Walker implements StepListener {
     public void loseLives() {
         lives--;
         if (lives <= 0) {
-            ((GameWorld)world).setGameOver(true);
+            ((GameWorld) world).setGameOver(true);
         }
     }
 
@@ -212,7 +209,6 @@ public class Player extends Walker implements StepListener {
     public float getSpeed() {
         return currentSpeed;
     }
-
 
 
     @Override

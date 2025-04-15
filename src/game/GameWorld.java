@@ -1,4 +1,3 @@
-
 package game;
 
 import city.cs.engine.*;
@@ -27,7 +26,6 @@ public class GameWorld extends World {
         ground.setPosition(new Vec2(0f, -12f));
         // Make ground less slippery
         for (Fixture fixture : ground.getFixtureList()) {
-            fixture.setDensity(0.8f);
             fixture.setDensity(0.1f);
         }
 
@@ -297,3 +295,4 @@ public class GameWorld extends World {
         this.stop();
     }
 }
+
