@@ -3,6 +3,7 @@ package game;
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
+
 public class Powerups extends DynamicBody implements CollisionListener, StepListener {
 
     private int lifetime;
@@ -29,7 +30,7 @@ public class Powerups extends DynamicBody implements CollisionListener, StepList
     @Override
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Player player) {
-            player.addPowerups();
+            player.addPowerup();
             this.destroy();
 
         }

@@ -1,6 +1,10 @@
 package game;
 
 import city.cs.engine.*;
+import java.io.IOException;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
+import javax.swing.JFrame;
 
 public class Pickup extends DynamicBody implements CollisionListener {
     public Pickup(World world) {
@@ -17,6 +21,15 @@ public class Pickup extends DynamicBody implements CollisionListener {
 
         addCollisionListener(this);
     }
+    private static SoundClip pickupSound;
+    static {
+        try {
+            pickupSound = new SoundClip("data/pickup.wav");
+        } catch (UnsupportedAudioFileException|IOException|LineUnavailableException e) {
+            System.out.println(e);
+        }
+    }
+
 
     @Override
     public void collide(CollisionEvent e) {
@@ -24,5 +37,10 @@ public class Pickup extends DynamicBody implements CollisionListener {
             player.addScore(10); // Add 10 points to score instead of just counting coins
             this.destroy();
         }
+    }
+    public void destroy()
+    {
+        pickupSound.play();
+        super.destroy();
     }
 }

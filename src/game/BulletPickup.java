@@ -5,7 +5,19 @@ package game;
 
 import city.cs.engine.*;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
+import java.io.IOException;
+
 public class BulletPickup extends DynamicBody implements CollisionListener {
+    private static SoundClip pickupSound;
+    static {
+        try {
+            pickupSound = new SoundClip("data/pickup.wav");
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            System.out.println(e);
+        }
+    }
     public BulletPickup(World world) {
         super(world);
 
@@ -27,6 +39,11 @@ public class BulletPickup extends DynamicBody implements CollisionListener {
             player.addBullet();
             this.destroy();
         }
+    }
+    public void destroy()
+    {
+        pickupSound.play();
+        super.destroy();
     }
 }
 
