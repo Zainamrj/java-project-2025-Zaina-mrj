@@ -1,39 +1,24 @@
 package game;
 
-import city.cs.engine.SoundClip;
-
-import java.io.IOException;
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
-
 import javax.swing.JFrame;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-
+/**
+ * Your main game entry point
+ */
 public class Game {
     private GameWorld world;
     private GameView view;
     private JFrame frame;
     private Controller controller;
-    private SoundClip gameMusic;
-
 
     /** Initialise a new Game. */
     public Game() {
         // Create game world
-       GameWorld world = new GameWorld();
-
-        try {
-            gameMusic = new SoundClip("data/gametheme.wav");   // Open an audio input stream
-            gameMusic.loop();                              // Set it to continous playback (looping)
-        } catch (UnsupportedAudioFileException|IOException|LineUnavailableException e) {
-            //code in here will deal with any errors
-            //that might occur while loading/playing sound
-            System.out.println(e);
-        }
+        world = new GameWorld();
 
         // Create game view
         view = new GameView(world, 1000, 800);

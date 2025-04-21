@@ -29,7 +29,7 @@ public class Boost extends DynamicBody implements CollisionListener, StepListene
     @Override
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Player player) {
-            player.addBoost();
+            player.addboost();
             this.destroy();
         }
     }
