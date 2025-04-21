@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class Shoot extends DynamicBody implements StepListener {
 
-    private static final Shape BULLET_SHAPE = new CircleShape(0.1f);
+    private static final Shape BULLET_SHAPE = new CircleShape(0.2f);
     private static final int MAX_LIFETIME = 500;
     private int lifetime;
 
