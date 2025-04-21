@@ -72,15 +72,29 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         startWalking(moveRight ? SPEED : -SPEED);
     }
 
+    /*private void handleShooting() {
+        if (--shootCooldown <= 0) {
+            Player player = null;
+            if (isPlayerInRange(player)) {
+                shoot();
+                shootCooldown = SHOOT_INTERVAL;
+            }
+        }
+    }*/
     private void handleShooting() {
         if (--shootCooldown <= 0) {
-            Player player = getWorld() instanceof GameWorld ? ((GameWorld) getWorld()).getPlayer() : null;
+            World world = this.getWorld();
+            Player player = null;
+
+
+
             if (isPlayerInRange(player)) {
                 shoot();
                 shootCooldown = SHOOT_INTERVAL;
             }
         }
     }
+
 
     private boolean isPlayerInRange(Player player) {
         if (player == null) return false;

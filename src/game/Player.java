@@ -3,7 +3,8 @@ package game;
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
-public class Player extends Walker implements StepListener {
+
+public class Player extends Walker implements  StepListener {
     private static final Shape playerShape = new BoxShape(0.5f, 1);
     private static final BodyImage imageRight = new BodyImage("data/player1.png", 2f);
     private static final BodyImage imageLeft = new BodyImage("data/player1.png", 2f);
@@ -22,6 +23,7 @@ public class Player extends Walker implements StepListener {
     private boolean facingRight = true;
     private AttachedImage currentImage = null;
     private AttachedImage sparkEffect = null;
+    private static final int SPEED = 3;
 
     private int powerups = 0;
     private int maxHealth = 4;
@@ -33,10 +35,11 @@ public class Player extends Walker implements StepListener {
     public Player(World world) {
         super(world, playerShape);
         this.world = world;
+        this.currentHealth = maxHealth;
         this.healthBar = new HealthBar(maxHealth);
-        this.setGravityScale(1.2f);
-        updatePlayerImage();
         world.addStepListener(this);
+        updatePlayerImage();
+        startWalking(SPEED);
 
         // Sensor for ground detection
         Sensor sensor = new Sensor(this, playerShape);
@@ -125,12 +128,24 @@ public class Player extends Walker implements StepListener {
     }
 
     public void takeDamage(int amount) {
-        currentHealth -= amount;
-        if (currentHealth <= 0) {
-            currentHealth = 0;
-            if (world instanceof GameWorld) ((GameWorld) world).setGameOver(true);
-        }
+        currentHealth = Math.max(0, currentHealth - amount);
         healthBar.setHealth(currentHealth);
+        if (currentHealth <= 0)
+            destroyPlayer();
+    }
+
+    private void destroyPlayer() {
+        maybeDropItem();
+        this.destroy();
+    }
+    private void maybeDropItem() {
+        double chance = Math.random();
+        Vec2 pos = this.getPosition();
+        if (chance < 0.3) {
+            new BulletPickup(getWorld()).setPosition(pos);
+        } else if (chance < 0.5) {
+            new Pickup(getWorld()).setPosition(pos);
+        }
     }
 
     public void flipHorizontal(boolean right) {
@@ -166,6 +181,7 @@ public class Player extends Walker implements StepListener {
             }
         }
 
+
         if (this.getPosition().y < -15) {
             loseLives();
             this.setPosition(new Vec2(3, -9));
@@ -178,4 +194,5 @@ public class Player extends Walker implements StepListener {
 
     @Override
     public void postStep(StepEvent e) {}
+
 }
