@@ -11,7 +11,7 @@ public class Recovery extends Pickup{
     @Override
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Player player) {
-            player.addLives();
+            player.addHealth();
             this.destroy();
 
         }

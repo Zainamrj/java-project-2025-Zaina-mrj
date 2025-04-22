@@ -3,18 +3,38 @@ package game;
 import city.cs.engine.*;
 import city.cs.engine.Shape;
 import org.jbox2d.common.Vec2;
+import java.io.IOException;
+import java.util.Iterator;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
 public class EnemyShoot extends DynamicBody implements StepListener {
 
     private static final Shape CircleShape = new CircleShape(0.2f);
     private final int speed = 15;
     private int lifetime;
+    private static SoundClip shootSound;
+
+    static {
+        try {
+            shootSound = new SoundClip("data/shoot.wav");
+            System.out.println("Loading books sound");
+        } catch (UnsupportedAudioFileException|IOException|LineUnavailableException e) {
+            System.out.println(e);
+        }
+    }
 
     public EnemyShoot(World world, Vec2 pos, Vec2 velocity) {
         super(world, CircleShape);
         this.setPosition(pos);
         this.setLinearVelocity(velocity);
-        addImage(new BodyImage(("data/EnemyBullet.png"), 2.5f));
+        Iterator var4 = this.getFixtureList().iterator();
+        while(var4.hasNext()) {
+            Fixture fixture = (Fixture)var4.next();
+            fixture.setDensity(0.1F);
+            fixture.getDensity();
+        }
+        addImage(new BodyImage(("data/EnemyBullet.png"), 1f));
         world.addStepListener(this);
 
         // Add collision listener to handle player hits
@@ -22,7 +42,7 @@ public class EnemyShoot extends DynamicBody implements StepListener {
             @Override
             public void collide(CollisionEvent e) {
                 if (e.getOtherBody() instanceof Player player) {
-                    player.loseLives();
+                    player.loseHealth();
                     destroy(); // Destroy bullet after hitting player
                 }
             }
@@ -40,5 +60,11 @@ public class EnemyShoot extends DynamicBody implements StepListener {
 
     @Override
     public void postStep(StepEvent stepEvent) {
+    }
+    @Override
+    public void destroy()
+    {
+        shootSound.play();
+        super.destroy();
     }
 }

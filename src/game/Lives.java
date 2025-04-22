@@ -11,7 +11,7 @@ public class Lives extends Boost {
     @Override
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Player player) {
-            player.addLives();
+            player.addHealth();
             this.destroy();
 
         }

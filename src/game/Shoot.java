@@ -1,21 +1,28 @@
 
 package game;
 
-import city.cs.engine.BodyImage;
-import city.cs.engine.CircleShape;
-import city.cs.engine.DynamicBody;
-import city.cs.engine.Fixture;
-import city.cs.engine.Shape;
-import city.cs.engine.StepEvent;
-import city.cs.engine.StepListener;
-import city.cs.engine.World;
+import city.cs.engine.*;
+
 import java.util.Iterator;
 import org.jbox2d.common.Vec2;
+import java.io.IOException;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
 public class Shoot extends DynamicBody implements StepListener {
     private static final Shape CircleShape = new CircleShape(0.2F);
-    private final int speed = 20;
+    private final int speed = 15;
     private int lifetime;
+    private static SoundClip shootSound;
+
+    static {
+        try {
+            shootSound = new SoundClip("data/shoot.wav");
+            System.out.println("Loading books sound");
+        } catch (UnsupportedAudioFileException|IOException|LineUnavailableException e) {
+            System.out.println(e);
+        }
+    }
 
     public Shoot(World world, Vec2 pos, Vec2 velocity) {
         super(world, CircleShape);
@@ -26,14 +33,25 @@ public class Shoot extends DynamicBody implements StepListener {
         while(var4.hasNext()) {
             Fixture fixture = (Fixture)var4.next();
             fixture.setDensity(0.1F);
-            fixture.setDensity(0.0F);
             fixture.getDensity();
         }
 
         this.setGravityScale(0.0F);
-        this.addImage(new BodyImage("data/Bullet.png", 3.0F));
+        this.addImage(new BodyImage("data/Bullet.png", 1.0F));
         world.addStepListener(this);
+
+        // Add collision listener to handle player hits
+        this.addCollisionListener(new CollisionListener() {
+            @Override
+            public void collide(CollisionEvent e) {
+                if (e.getOtherBody() instanceof Player player) {
+                    player.loseHealth();
+                    destroy(); // Destroy bullet after hitting player
+                }
+            }
+        });
     }
+
 
     public void preStep(StepEvent stepEvent) {
         ++this.lifetime;
@@ -44,5 +62,11 @@ public class Shoot extends DynamicBody implements StepListener {
     }
 
     public void postStep(StepEvent stepEvent) {
+    }
+    @Override
+    public void destroy()
+    {
+        shootSound.play();
+        super.destroy();
     }
 }

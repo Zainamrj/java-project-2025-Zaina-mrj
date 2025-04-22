@@ -1,24 +1,38 @@
 package game;
 
+import city.cs.engine.SoundClip;
+
 import javax.swing.JFrame;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.IOException;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
-/**
- * Your main game entry point
- */
+
 public class Game {
     private GameWorld world;
     private GameView view;
     private JFrame frame;
     private Controller controller;
+    private SoundClip gameMusic;
 
     /** Initialise a new Game. */
     public Game() {
         // Create game world
-        world = new GameWorld();
+        GameWorld world = new GameWorld();
+        try {
+            gameMusic = new SoundClip("data/gametheme.wav");   // Open an audio input stream
+            gameMusic.loop();                              // Set it to continous playback (looping)
+        } catch (UnsupportedAudioFileException|IOException|LineUnavailableException e) {
+            //code in here will deal with any errors
+            //that might occur while loading/playing sound
+            System.out.println(e);
+        }
+
+
 
         // Create game view
         view = new GameView(world, 1000, 800);
@@ -32,7 +46,10 @@ public class Game {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationByPlatform(true);
         frame.setResizable(false);
+        frame.setTitle("Forest Escape");
         frame.pack();
+        frame.setLocationRelativeTo(null);
+
 
         // Add key listener to both the view and the frame
         view.addKeyListener(controller);
