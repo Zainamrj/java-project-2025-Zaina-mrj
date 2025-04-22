@@ -12,9 +12,9 @@ public class Platform extends StaticBody {
     private static final Shape SHAPE = new BoxShape(WIDTH, HEIGHT);
     private Timer timer;
 
-    public Platform(World world, Vec2 position) {
-        super(world, SHAPE);
+    public Platform(World world, Vec2 position, int width) {
+        super(world, new BoxShape(width, 0.5f));
         setPosition(position);
-
+        // Optional image
     }
 }

@@ -11,6 +11,7 @@ public class HealthBar {
         this.currentHealth = maxHealth;
     }
 
+
     public void setHealth(int newHealth) {
         this.currentHealth = Math.max(0, Math.min(maxHealth, newHealth));
     }
