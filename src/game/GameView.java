@@ -8,137 +8,92 @@ import org.jbox2d.common.Vec2;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.Point2D;
-import java.util.List;
 
 public class GameView extends UserView implements StepListener {
 
-    private Player player;
-    private GameWorld gameWorld;
-    private int width, height;
+    private Gamelevel currentLevel;
+    private int viewWidth;
+    private int viewHeight;
 
-    private Image background;
-    private final Image heartIcon = new ImageIcon("data/heart.png").getImage();
-    private final Image bulletIcon = new ImageIcon("data/bullet.png").getImage();
+    private Image level1Background;
+    private Image level2Background;
 
-    public GameView(GameWorld world, int width, int height) {
-        super(world, width, height);
-        this.gameWorld = world;
-        this.player = world.getPlayer();
-        this.width = width;
-        this.height = height;
-        world.addStepListener(this);
 
-        ImageIcon originalIcon = new ImageIcon("data/background.jpg");
-        Image originalImage = originalIcon.getImage();
-        background = originalImage.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+
+    public GameView(Gamelevel level, game.Game game, int width, int height) {
+        super(level, width, height);
+        this.currentLevel = level;
+        this.viewWidth = width;
+        this.viewHeight = height;
+
+        // Load level-specific backgrounds
+        level1Background = new ImageIcon("data/background.jpg").getImage()
+                .getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        level2Background = new ImageIcon("data/bg2.jpg").getImage()
+                .getScaledInstance(width, height, Image.SCALE_SMOOTH);
     }
 
-    public Player getPlayer() {
-        return player;
+
+    public void setLevel(Gamelevel level) {
+        this.currentLevel = level;
+        this.setWorld(level);
     }
 
     @Override
     protected void paintBackground(Graphics2D g) {
-        if (player != null) {
-            int bgPos = (int) (-player.getPosition().x * 0.5f) % width;
-            g.drawImage(background, bgPos, 0, width, height, this);
-            g.drawImage(background, bgPos + width, 0, width, height, this);
-            g.drawImage(background, bgPos - width, 0, width, height, this);
+        if (currentLevel instanceof Level1) {
+            g.drawImage(level1Background, 0, 0, viewWidth, viewHeight, this);
+        } else if (currentLevel instanceof Level2) {
+            g.drawImage(level2Background, 0, 0, viewWidth, viewHeight, this);
+        } else {
+            g.setColor(Color.BLACK);
+            g.fillRect(0, 0, viewWidth, viewHeight);
         }
     }
 
     @Override
     protected void paintForeground(Graphics2D g) {
-        super.paintForeground(g);
+        Player player = currentLevel.getPlayer();
+        if (player != null) {
+            // Draw player health bar
+            HealthBar playerBar = currentLevel.getPlayerHealthBar();
+            if (playerBar != null) {
+                Point2D.Float screenPos = worldToView(player.getPosition());
+                playerBar.draw(g, screenPos.x - 20, screenPos.y - 40, 40, 5);
+            }
 
-        if (player == null || gameWorld == null) return;
+            // Draw enemy health bars
+            for (int i = 0; i < currentLevel.getEnemies().size(); i++) {
+                Enemy enemy = currentLevel.getEnemies().get(i);
+                HealthBar enemyBar = currentLevel.getEnemyHealthBars().get(i);
+                if (enemy != null && enemyBar != null) {
+                    Point2D.Float screenPos = worldToView(enemy.getPosition());
+                    enemyBar.draw(g, screenPos.x - 15, screenPos.y - 30, 30, 4);
+                }
+            }
 
-        g.setColor(new Color(0, 0, 0, 150));
-        g.fillRect(10, 10, 200, 180);
-
-        g.setColor(Color.white);
-        g.setFont(new Font("Arial", Font.PLAIN, 20));
-        g.drawString("Score:" + player.getScore(), 20, 70);
-        //g.drawString("Lives: " + player.getHealth(), 20, 70);
-        g.drawString("Boost: " + player.getBoost(), 20, 130);
-        g.drawString("Bullets: " + player.getBullets(), 20, 100);
-
-        int bulletSize = 20;
-        for (int i = 0; i < Math.min(player.getBullets(), 10); i++) {
-            g.drawImage(bulletIcon, 100 + (i * (bulletSize - 10)), 120, bulletSize, bulletSize, this);
-        }
-
-        /*int heartSize = 30;
-        for (int i = 0; i < player.getLives(); i++) {
-            g.drawImage(heartIcon, 100 + (i * (heartSize - 5)), 60, heartSize, heartSize, this);
-        }*/
-
-        // Draw player health bar
-        HealthBar playerHB = gameWorld.getPlayerHealthBar();
-        if (playerHB != null && player != null) {
-            Point2D.Float playerScreen = worldToView(player.getPosition());
-            playerHB.draw(g, playerScreen.x - 20, playerScreen.y - 40, 40, 5);
-        }
-
-        // Draw enemy health bars
-        List<Enemy> enemies = gameWorld.getEnemies();
-        List<HealthBar> enemyBars = gameWorld.getEnemyHealthBars();
-
-        for (int i = 0; i < enemies.size(); i++) {
-            Enemy enemy = enemies.get(i);
-            HealthBar hb = enemyBars.get(i);
-            Point2D.Float screenPos = worldToView(enemy.getPosition());
-            hb.draw(g, screenPos.x - 15, screenPos.y - 30, 30, 4);
-        }
-
-        if (gameWorld.isGameOver()) {
-            g.setColor(new Color(0, 0, 0, 180));
-            g.fillRect(0, 0, width, height);
-
-            g.setColor(Color.red);
-            g.setFont(new Font("Arial", Font.BOLD, 60));
-            drawCenteredString(g, "GAME OVER", width / 2, height / 2 - 50);
-
-            g.setFont(new Font("Arial", Font.BOLD, 30));
-            drawCenteredString(g, "Final Score: " + player.getScore(), width / 2, height / 2 + 20);
-
-            g.setFont(new Font("Arial", Font.PLAIN, 20));
-            drawCenteredString(g, "Press ESC to exit", width / 2, height / 2 + 80);
-        }
-
-        if (gameWorld.isLevelCompleted()) {
-            g.setColor(new Color(0, 0, 0, 180));
-            g.fillRect(0, 0, width, height);
-
-            g.setColor(Color.GREEN);
-            g.setFont(new Font("Arial", Font.BOLD, 60));
-            drawCenteredString(g, "LEVEL COMPLETED!", width / 2, height / 2 - 50);
-
-            g.setFont(new Font("Arial", Font.BOLD, 30));
-            drawCenteredString(g, "Final Score: " + player.getScore(), width / 2, height / 2 + 20);
-
-            g.setFont(new Font("Arial", Font.PLAIN, 20));
-            drawCenteredString(g, "Press ESC to exit", width / 2, height / 2 + 80);
+            // HUD
+            g.setColor(Color.WHITE);
+            g.setFont(new Font("Arial", Font.PLAIN, 18));
+            g.drawString("Score: " + player.getScore(), 20, 30);
+            g.drawString("Bullets: " + player.getBullets(), 20, 55);
+            g.drawString("Boosts: " + player.getBoost(), 20, 80);
         }
     }
-
-    private void drawCenteredString(Graphics2D g, String text, int centerX, int centerY) {
-        FontMetrics metrics = g.getFontMetrics();
-        int x = centerX - (metrics.stringWidth(text) / 2);
-        int y = centerY - (metrics.getHeight() / 2) + metrics.getAscent();
-        g.drawString(text, x, y);
-    }
-
     @Override
     public void preStep(StepEvent stepEvent) {
+        Player player = currentLevel.getPlayer();
         if (player != null) {
             float y = Math.max(-5, Math.min(5, player.getPosition().y));
-            this.setCentre(new Vec2(player.getPosition().x, y));
+            System.out.println("Camera moving to: " + player.getPosition());
+            this.setCentre(new Vec2(player.getPosition().x, player.getPosition().y));
         }
     }
+
 
     @Override
     public void postStep(StepEvent stepEvent) {
-        // Optional post-step logic can be added here
+        // Unused for now
     }
+
 }

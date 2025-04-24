@@ -6,6 +6,16 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
 public class Pickup extends DynamicBody implements CollisionListener {
+    private static SoundClip pickupSound;
+
+    static {
+        try {
+            pickupSound = new SoundClip("data/pickup.wav");
+            System.out.println("Loading books sound");
+        } catch (UnsupportedAudioFileException|IOException|LineUnavailableException e) {
+            System.out.println(e);
+        }
+    }
     public Pickup(World world) {
         super(world);
 
@@ -26,7 +36,20 @@ public class Pickup extends DynamicBody implements CollisionListener {
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Player player) {
             player.addScore(10); // Add 10 points to score instead of just counting coins
+            if (getWorld() instanceof Gamelevel) {
+                ((Gamelevel) getWorld()).checkWinCondition();
+            }
+
             this.destroy();
         }
     }
+
+    @Override
+    public void destroy()
+    {
+        pickupSound.play();
+        super.destroy();
+    }
+
+
 }

@@ -61,28 +61,43 @@ public class Player extends Walker implements StepListener {
         if (boostActive) addSparkEffect();
     }
 
+
+    public void eliminate() {
+        if (getWorld() != null) {
+            removeAllImages();
+            super.destroy();  // Call parent method, not this one
+            System.out.println("Enemy removed from world");
+        }
+    }
+
     private void addSparkEffect() {
         if (sparkEffect != null) this.removeAttachedImage(sparkEffect);
         sparkEffect = this.addImage(new BodyImage("data/spark.jpg", 1f));
         sparkEffect.setOffset(new Vec2(0, 1.5f));
     }
 
+    // Improved jump method with ground checking
     public void jump(float force) {
         if (canJump()) {
-            this.setLinearVelocity(new Vec2(this.getLinearVelocity().x, 10));
-            this.applyImpulse(new Vec2(10, force));
+            Vec2 vel = this.getLinearVelocity();
+            // Cancel any vertical velocity before applying jump force
+            this.setLinearVelocity(new Vec2(vel.x, 10));
+            this.applyImpulse(new Vec2(0, force));
             isJumping = true;
-            lastJumpTime = 30;
+            lastJumpTime = 30; // Set cooldown
+            System.out.println("Player jumped with force: " + force);
         }
     }
 
+    // Better jump detection
     public boolean canJump() {
         return groundContactCount > 0 && lastJumpTime <= 0;
     }
 
+
     public void addScore(int points) {
         score += points;
-        if (world instanceof GameWorld) ((GameWorld) world).checkWinCondition();
+        if (world instanceof Gamelevel) ((Gamelevel) world).checkWinCondition();
     }
 
     public int getScore() { return score; }
@@ -93,13 +108,15 @@ public class Player extends Walker implements StepListener {
 
     public void addBoost() { boost++; }
     public void addBullet() { bullets++; }
-    public void addHealth() { currentHealth++; }
+    public void addHealth() {
+        currentHealth = Math.min(currentHealth + 1, maxHealth);
+        healthBar.setHealth(currentHealth);}
     public void addPowerup() { powerups++; }
 
     public void loseHealth() {
         currentHealth--;
-        if (currentHealth <= 0 && world instanceof GameWorld) {
-            ((GameWorld) world).setGameOver(true);
+        if (currentHealth <= 0 && world instanceof Gamelevel) {
+            ((Gamelevel) world).setGameOver(true);
         }
     }
 
@@ -126,7 +143,7 @@ public class Player extends Walker implements StepListener {
         currentHealth -= amount;
         if (currentHealth <= 0) {
             currentHealth = 0;
-            if (world instanceof GameWorld) ((GameWorld) world).setGameOver(true);
+            if (world instanceof Gamelevel) ((Gamelevel) world).setGameOver(true);
         }
         healthBar.setHealth(currentHealth);
     }

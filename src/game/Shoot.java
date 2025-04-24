@@ -46,7 +46,7 @@ public class Shoot extends DynamicBody implements StepListener {
             public void collide(CollisionEvent e) {
                 if (e.getOtherBody() instanceof Player player) {
                     player.loseHealth();
-                    destroy(); // Destroy bullet after hitting player
+                    destroy(); // Destroy bullet after hitting enemy
                 }
             }
         });
