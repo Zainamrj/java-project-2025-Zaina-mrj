@@ -8,7 +8,7 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 
 public class EnemyShoot extends DynamicBody implements StepListener {
     private static final Shape bulletShape = new CircleShape(0.2f);
-    private static final BodyImage bulletImage = new BodyImage("data/enemybullet.png", 0.6f);
+    //private static final BodyImage bulletImage = new BodyImage("data/enemybullet.png", 0.6f);
     private static SoundClip shootSound;
 
     private static final float BULLET_SPEED = 12f;
@@ -33,7 +33,7 @@ public class EnemyShoot extends DynamicBody implements StepListener {
         fixture.setRestitution(0f);
         fixture.setFriction(0f);
 
-        addImage(bulletImage);
+        //addImage(bulletImage);
 
         setPosition(enemyPosition);
         setGravityScale(0);
@@ -41,6 +41,9 @@ public class EnemyShoot extends DynamicBody implements StepListener {
         direction.normalize();
         setLinearVelocity(direction.mul(BULLET_SPEED));
 
+        world.addStepListener(this);
+        this.setGravityScale(0.0F);
+        this.addImage(new BodyImage("data/Bullet.png", 1.0F));
         world.addStepListener(this);
 
         addCollisionListener(new CollisionListener() {

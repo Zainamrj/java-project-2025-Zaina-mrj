@@ -10,7 +10,7 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
     private int currentHealth = MAX_HEALTH;
     private boolean movingRight = true;
     private boolean alive = true;
-
+    private int bullets = 50;
     private static final BodyImage imageRight = new BodyImage("data/enemy.png", 2f);
     private static final BodyImage imageLeft = new BodyImage("data/enemy.png", 2f);
 
@@ -48,7 +48,7 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
 
         world.addStepListener(this);
         addCollisionListener(this);
-        System.out.println("Enemy created at: " + position);
+        //System.out.println("Enemy created at: " + position);
     }
 
     private static Shape normalShape() {
@@ -110,9 +110,9 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         world.removeStepListener(this);
         destroy();
     }
-
-    // --- SHOOTING LOGIC: no cooldown, shoot every step if in range ---
     public void shoot() {
+        System.out.println("Alive: " + alive);
+        System.out.println("Player: " + player);
         if (!alive || player == null) {
             //System.out.println("Enemy cannot shoot: player is null or enemy is dead.");
             return;
@@ -122,12 +122,17 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         float shootRange = 8f;
         float distance = enemyPos.sub(player.getPosition()).length();
 
+        System.out.println("EnemyPos: " + enemyPos);
+        System.out.println("Distance: " + distance);
+
         if (distance <= shootRange) {
             Vec2 direction = player.getPosition().sub(enemyPos);
+            System.out.println("Direction: " + direction);
             new EnemyShoot(world, enemyPos, direction);
             //System.out.println("Enemy shooting at player. Distance: " + distance);
         }
     }
+
 
     @Override
     public void preStep(StepEvent e) {
@@ -135,6 +140,11 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
 
         Vec2 enemyPos = getPosition();
         Vec2 playerPos = player.getPosition();
+
+        float shootRange = 100f;
+        float distance = enemyPos.sub(playerPos).length();
+        //System.out.println("Enemy to player distance: " + distance);
+        shoot();
 
         // Movement logic
         if (playerPos.x > enemyPos.x + 0.5f) {
@@ -146,6 +156,7 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         } else {
             setLinearVelocity(new Vec2(0, 0)); // Pause if very close
         }
+
 
         if (healthBar != null) {
             healthBar.updatePosition();
@@ -166,6 +177,7 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         if (e.getOtherBody() instanceof Shoot) {
             takeDamage();
             e.getOtherBody().destroy();
+            System.out.println("bullet collision " );
         }
     }
 }
