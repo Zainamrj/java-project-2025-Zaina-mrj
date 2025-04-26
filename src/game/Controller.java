@@ -17,11 +17,25 @@ public class Controller implements KeyListener {
     private boolean upPressed = false;
 
     private boolean debug = false;
+    private String controlScheme = "Arrow Keys"; // default
+
+    public String getControlScheme() {
+        return controlScheme;
+    }
+
+    public void setControlScheme(String scheme) {
+        this.controlScheme = scheme;
+        // You’ll also need to rebind your keyListener logic here,
+        // e.g. if(scheme.equals("WASD")) use W/A/S/D instead of arrow codes.
+    }
+
+
 
     public Controller(Player player, Gamelevel level) {
         this.player = player;
         this.level = level;
         if (debug) System.out.println("Controller initialized.");
+        float speed = player.getMoveSpeed();
     }
 
     @Override

@@ -3,9 +3,6 @@ package game;
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
-import java.util.Timer;
-import java.util.TimerTask;
-
 public class Enemy extends Walker implements StepListener, CollisionListener {
     private static final float SPEED = 2f;
     private static final int MAX_HEALTH = 4;
@@ -14,15 +11,32 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
     private boolean movingRight = true;
     private boolean alive = true;
 
-    private BodyImage normalImage = new BodyImage("data/enemy.png", 4f);
+    private static final BodyImage imageRight = new BodyImage("data/enemy.png", 2f);
+    private static final BodyImage imageLeft = new BodyImage("data/enemy.png", 2f);
+
+    private boolean facingRight = true;
+    private AttachedImage currentImage = null;
+
+    public void flipHorizontal(boolean right) {
+        if (right != facingRight) {
+            facingRight = right;
+            if (currentImage != null) {
+                removeAttachedImage(currentImage);
+            }
+            currentImage = addImage(facingRight ? imageRight : imageLeft);
+            if (!facingRight) {
+                currentImage.flipHorizontal();
+            }
+        }
+    }
 
     private HealthBar healthBar;
     private Gamelevel world;
     private Game game;
+    private Player player;
 
     private float leftBound;
     private float rightBound;
-    private Timer shootTimer;
 
     public Enemy(Gamelevel world, Vec2 position, float leftBound, float rightBound) {
         super(world, normalShape());
@@ -30,11 +44,10 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         this.leftBound = leftBound;
         this.rightBound = rightBound;
         setPosition(position);
-        addImage(normalImage);
+        currentImage = addImage(imageRight);
 
         world.addStepListener(this);
-        addCollisionListener(this);  // ✅ Essential for bullet collision
-        startShooting();
+        addCollisionListener(this);
         System.out.println("Enemy created at: " + position);
     }
 
@@ -54,97 +67,105 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         return healthBar;
     }
 
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
     public int getHealth() {
         return currentHealth;
+    }
+
+    public void loseHealth() {
+        currentHealth--;
+        if (healthBar != null) healthBar.setHealth(currentHealth);
+        if (currentHealth <= 0) eliminate();
     }
 
     public void takeDamage() {
         if (!alive) return;
 
         currentHealth--;
+        if (healthBar != null) {
+            healthBar.setHealth(currentHealth);
+        }
+
         if (currentHealth <= 0) {
-            alive = false;
             eliminate();
         } else {
             removeAllImages();
-            addImage(normalImage); // Optional: could add hurt frame
+            addImage(imageLeft); // Optional: hurt frame
         }
     }
 
     public void eliminate() {
+        if (!alive) return;
+
+        alive = false;
+
         if (healthBar != null) {
             healthBar.destroy();
         }
 
         world.removeEnemy(this);
-        destroy();
         world.removeStepListener(this);
-        if (shootTimer != null) {
-            shootTimer.cancel();
+        destroy();
+    }
+
+    // --- SHOOTING LOGIC: no cooldown, shoot every step if in range ---
+    public void shoot() {
+        if (!alive || player == null) {
+            //System.out.println("Enemy cannot shoot: player is null or enemy is dead.");
+            return;
+        }
+
+        Vec2 enemyPos = getPosition();
+        float shootRange = 8f;
+        float distance = enemyPos.sub(player.getPosition()).length();
+
+        if (distance <= shootRange) {
+            Vec2 direction = player.getPosition().sub(enemyPos);
+            new EnemyShoot(world, enemyPos, direction);
+            //System.out.println("Enemy shooting at player. Distance: " + distance);
         }
     }
 
-    public void startShooting() {
-        shootTimer = new Timer();
-        shootTimer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                if (alive && world != null && !world.isGameOver()) {
-                    shoot();
-                }
-            }
-        }, 1000, 2000); // Start after 1s, repeat every 2s
-    }
-
-    private void shoot() {
-        world.addStepListener(new StepListener() {
-            @Override
-            public void preStep(StepEvent e) {
-                new EnemyShoot(world, getPosition(), movingRight);
-                world.removeStepListener(this); // Run only once
-            }
-
-            @Override
-            public void postStep(StepEvent e) {}
-        });
-    }
-
-
-
     @Override
     public void preStep(StepEvent e) {
-        if (!alive) return;
+        if (!alive || player == null) return;
 
-        Vec2 pos = getPosition();
-        if (movingRight) {
-            if (pos.x < rightBound) {
-                setLinearVelocity(new Vec2(SPEED, 0));
-            } else {
-                movingRight = false;
-            }
+        Vec2 enemyPos = getPosition();
+        Vec2 playerPos = player.getPosition();
+
+        // Movement logic
+        if (playerPos.x > enemyPos.x + 0.5f) {
+            setLinearVelocity(new Vec2(SPEED, 0));
+            movingRight = false;
+        } else if (playerPos.x < enemyPos.x - 0.5f) {
+            setLinearVelocity(new Vec2(-SPEED, 0));
+            movingRight = true;
         } else {
-            if (pos.x > leftBound) {
-                setLinearVelocity(new Vec2(-SPEED, 0));
-            } else {
-                movingRight = true;
-            }
+            setLinearVelocity(new Vec2(0, 0)); // Pause if very close
         }
 
         if (healthBar != null) {
             healthBar.updatePosition();
         }
+        flipHorizontal(movingRight);
+
+        // SHOOT EVERY STEP IF IN RANGE (no cooldown)
+        shoot();
     }
 
     @Override
     public void postStep(StepEvent e) {
-        // not used
+        // Not used
     }
 
     @Override
     public void collide(CollisionEvent e) {
-        if (e.getOtherBody() instanceof EnemyShoot) {
+        if (e.getOtherBody() instanceof Shoot) {
             takeDamage();
-            e.getOtherBody().destroy();  // ✅ Destroy bullet on hit
+            e.getOtherBody().destroy();
         }
     }
 }

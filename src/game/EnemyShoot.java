@@ -2,70 +2,84 @@ package game;
 
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
-
 import java.io.IOException;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
 public class EnemyShoot extends DynamicBody implements StepListener {
-
     private static final Shape bulletShape = new CircleShape(0.2f);
-    private final int speed = 15;
-    private int lifetime = 0;
+    private static final BodyImage bulletImage = new BodyImage("data/enemybullet.png", 0.6f);
     private static SoundClip shootSound;
 
-    //private final Body shooter;  // Reference to the enemy that shot this bullet
+    private static final float BULLET_SPEED = 12f;
+    private static final float MAX_LIFETIME = 2f; // seconds
+    private float age = 0;
+    private boolean destroyed = false;
 
     static {
         try {
             shootSound = new SoundClip("data/shoot.wav");
             System.out.println("Enemy bullet sound loaded.");
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
-            System.out.println("Error loading bullet sound: " + e);
+            System.err.println("Error loading enemy bullet sound: " + e);
         }
     }
 
-    public EnemyShoot(World world, Vec2 startPos, boolean goingRight) {
-        super(world, bulletShape);
-        //this.shooter = shooter;  // Store shooter to prevent self-hit
+    public EnemyShoot(World world, Vec2 enemyPosition, Vec2 direction) {
+        super(world);
 
-        setPosition(startPos);
+        SolidFixture fixture = new SolidFixture(this, bulletShape);
+        fixture.setDensity(1.0f);
+        fixture.setRestitution(0f);
+        fixture.setFriction(0f);
 
-        // Velocity: shoots in direction based on enemy's movement
-        float bulletSpeed = goingRight ? speed : -speed;
-        setLinearVelocity(new Vec2(bulletSpeed, 0));
+        addImage(bulletImage);
 
-        // Visual
-        addImage(new BodyImage("data/EnemyBullet.png", 1f));
+        setPosition(enemyPosition);
+        setGravityScale(0);
 
-        // Collision logic
-        this.addCollisionListener(e -> {
-            Body target = e.getOtherBody();
-           /* if (target != shooter && target instanceof Player player) {
-                player.loseHealth();
-                destroy(); // Bullet self-destructs
-            }*/
-        });
+        direction.normalize();
+        setLinearVelocity(direction.mul(BULLET_SPEED));
 
         world.addStepListener(this);
+
+        addCollisionListener(new CollisionListener() {
+            @Override
+            public void collide(CollisionEvent e) {
+                if (destroyed) return;
+                Body other = e.getOtherBody();
+                if (other instanceof Player player && player.isAlive()) {
+                    player.loseHealth();
+                    System.out.println("Player hit by enemy bullet!");
+                    playShootSound();
+                    destroyed = true;
+                    destroy();
+                } else if (!(other instanceof EnemyShoot)) {
+                    destroyed = true;
+                    destroy();
+                }
+            }
+        });
     }
 
-    @Override
-    public void preStep(StepEvent stepEvent) {
-        lifetime++;
-        if (lifetime > 400) {
-            destroy(); // Remove after ~400 frames
-        }
-    }
-
-    @Override
-    public void postStep(StepEvent stepEvent) {}
-
-    @Override
-    public void destroy() {
+    private void playShootSound() {
         if (shootSound != null) {
             shootSound.play();
         }
+    }
+
+    @Override
+    public void preStep(StepEvent e) {
+        if (age > MAX_LIFETIME) {
+            destroy();
+        }
+    }
+
+    @Override
+    public void postStep(StepEvent e) {}
+
+    @Override
+    public void destroy() {
         super.destroy();
     }
 }

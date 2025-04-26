@@ -44,7 +44,7 @@ public class Level1 extends Gamelevel {
 
     @Override
     public void checkWinCondition() {
-        if (getPlayer().getScore() >= 70) {
+        if (getPlayer().getScore() >= 10) {
             setGameOver(true);
             System.out.println("Level 1 complete!");
         }

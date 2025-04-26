@@ -1,95 +1,74 @@
 package game;
 
 import city.cs.engine.Body;
+import city.cs.engine.World;
+import org.jbox2d.common.Vec2;
 
 import java.awt.*;
 
 public class HealthBar {
 
+    private float maxHealth;
+    private float currentHealth;
     private Body attachedTo;
     private Object owner;
 
-    private int maxHealth;
-    private int currentHealth;
-
-    public HealthBar(int maxHealth) {
-        this.maxHealth = maxHealth;
+    public HealthBar(World world, Object owner, boolean isPlayer) {
+        this.owner = owner;
+        this.maxHealth = isPlayer ? 3f : 4f;  // Example logic
         this.currentHealth = maxHealth;
     }
 
-    public void setOwner(Object owner) {
-        this.owner = owner;
-    }
-
-    public void setHealth(int health) {
+    public void setHealth(float health) {
         this.currentHealth = Math.max(0, Math.min(health, maxHealth));
         if (currentHealth <= 0) {
             destroyOwner();
         }
     }
 
-    public int getHealth() {
+    public void updatePosition() {
+        if (attachedTo != null) {
+            Vec2 pos = attachedTo.getPosition();
+        }
+    }
+
+
+    public float getHealth() {
         return currentHealth;
     }
 
-    public int getMaxHealth() {
-        return maxHealth;
-    }
-
     public void draw(Graphics2D g, float x, float y, float width, float height) {
-        float healthPercent = (float) currentHealth / maxHealth;
+        float healthRatio = currentHealth / maxHealth;
 
-        g.setColor(Color.GRAY);
-        g.fillRect((int)x, (int)y, (int)width, (int)height);
+        g.setColor(new Color(50, 50, 50, 180));
+        g.fillRect((int) x, (int) y, (int) width, (int) height);
 
-        if (healthPercent > 0.6f) {
-            g.setColor(Color.GREEN);
-        } else if (healthPercent > 0.3f) {
-            g.setColor(Color.YELLOW);
+        Color barColor;
+        if (healthRatio > 0.6f) {
+            barColor = Color.GREEN;
+        } else if (healthRatio > 0.3f) {
+            barColor = Color.YELLOW;
         } else {
-            g.setColor(Color.RED);
+            barColor = Color.RED;
         }
 
-        g.fillRect((int)x, (int)y, (int)(width * healthPercent), (int)height);
+        g.setColor(barColor);
+        g.fillRect((int) x, (int) y, (int) (width * healthRatio), (int) height);
 
         g.setColor(Color.BLACK);
-        g.drawRect((int)x, (int)y, (int)width, (int)height);
-    }
-
-    public Body getAttachedTo() {
-        return attachedTo;
+        g.drawRect((int) x, (int) y, (int) width, (int) height);
     }
 
     public void setAttachedTo(Body attachedTo) {
         this.attachedTo = attachedTo;
     }
 
-    // 👇 NEW: Automatically track an owner and its Body
-    public void track(Object owner, Body body) {
-        this.owner = owner;
-        this.attachedTo = body;
-    }
-
-    // 👇 NEW: Update position of the health bar to follow attached body
-    public void updatePosition() {
-        if (attachedTo != null) {
-            // Optional: add logic to update rendering position or flags
-            // Example: store position in a float field to be used in draw()
-        }
-    }
-
-    // 👇 NEW: Cleanup function
     public void destroy() {
         attachedTo = null;
         owner = null;
-        // Optional: additional cleanup like removing from rendering list
     }
 
-    public void update() {
-        // Optional animations or visuals
-    }
-
-    public void destroyOwner() {
+    private void destroyOwner() {
         if (owner instanceof Enemy) {
             ((Enemy) owner).eliminate();
         } else if (owner instanceof Player) {

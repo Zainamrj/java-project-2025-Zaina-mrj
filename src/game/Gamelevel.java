@@ -3,12 +3,16 @@ package game;
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 import java.util.*;
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 public abstract class Gamelevel extends World  {
     protected Player player;
     private HealthBar playerHealthBar;
     protected Game game;
     private boolean gameOver = false;
+    private final Queue<Runnable> actionQueue = new ConcurrentLinkedQueue<>();
+    protected int requiredScore = 0;
 
     protected List<Enemy> enemies = new ArrayList<>();
     protected List<HealthBar> enemyHealthBars = new ArrayList<>();
@@ -17,6 +21,29 @@ public abstract class Gamelevel extends World  {
             new Vec2(40, -6f), new Vec2(50, -1f), new Vec2(60, 0f),
             new Vec2(100, -10f)
     ));
+
+    private long startTime;
+
+    public void startLevelTimer() {
+        startTime = System.currentTimeMillis();
+    }
+
+    public int getLevelTimeInSeconds() {
+        long now = System.currentTimeMillis();
+        long elapsedMillis = now - startTime;
+        return (int) (elapsedMillis / 1000); // convert milliseconds to seconds
+    }
+
+    private final List<Runnable> actions = new ArrayList<>();
+
+    public void addAction(Runnable action) {
+        actions.add(action);
+    }
+
+    private boolean levelCompleted = false;
+
+
+
 
     public Gamelevel() {
         super();
@@ -129,13 +156,15 @@ public abstract class Gamelevel extends World  {
         enemies.add(enemy);
         enemy.setGame(game);
 
-        HealthBar enemyBar = new HealthBar(enemy.getHealth());
+        HealthBar enemyBar = new HealthBar(enemy.getWorld(), enemy, false);
+        enemyBar.setAttachedTo(enemy);
         enemy.setHealthBar(enemyBar);
         enemyHealthBars.add(enemyBar);
 
         this.addStepListener(enemy); // StepListener for patrol movement
-        enemy.startShooting();       // Start firing bullets
+        enemy.shoot();       // Start firing bullets
     }
+
 
 
 
@@ -164,6 +193,13 @@ public abstract class Gamelevel extends World  {
         }
 
         @Override
-        public void postStep(StepEvent stepEvent) {}
+        public void postStep(StepEvent e) {
+            List<Runnable> copy = new ArrayList<>(actions);
+            actions.clear();
+            for (Runnable r : copy) {
+                r.run(); // ✅ THIS runs the bullet creation
+            }
+        }
     };
 }
+
