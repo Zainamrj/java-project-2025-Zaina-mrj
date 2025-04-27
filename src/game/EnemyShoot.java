@@ -1,88 +1,88 @@
+
 package game;
 
-import city.cs.engine.*;
+import city.cs.engine.Body;
+import city.cs.engine.BodyImage;
+import city.cs.engine.CircleShape;
+import city.cs.engine.CollisionEvent;
+import city.cs.engine.CollisionListener;
+import city.cs.engine.DynamicBody;
+import city.cs.engine.Fixture;
+import city.cs.engine.Shape;
+import city.cs.engine.SoundClip;
+import city.cs.engine.StepEvent;
+import city.cs.engine.StepListener;
+import city.cs.engine.World;
 import org.jbox2d.common.Vec2;
-import java.io.IOException;
+
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
+import java.io.IOException;
+import java.util.Iterator;
 
 public class EnemyShoot extends DynamicBody implements StepListener {
-    private static final Shape bulletShape = new CircleShape(0.2f);
-    //private static final BodyImage bulletImage = new BodyImage("data/enemybullet.png", 0.6f);
+    private static final Shape CircleShape = new CircleShape(0.2F);
+    private final int speed = 15;
+    private int lifetime;
     private static SoundClip shootSound;
 
-    private static final float BULLET_SPEED = 12f;
-    private static final float MAX_LIFETIME = 2f; // seconds
-    private float age = 0;
     private boolean destroyed = false;
 
     static {
         try {
             shootSound = new SoundClip("data/shoot.wav");
-            System.out.println("Enemy bullet sound loaded.");
-        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
-            System.err.println("Error loading enemy bullet sound: " + e);
+            System.out.println("Loading books sound");
+        } catch (UnsupportedAudioFileException|IOException|LineUnavailableException e) {
+            System.out.println(e);
         }
     }
 
-    public EnemyShoot(World world, Vec2 enemyPosition, Vec2 direction) {
-        super(world);
+    public EnemyShoot(World world, Vec2 pos, Vec2 direction) {
+        super(world, CircleShape);
+        setBullet(true);
+        this.setPosition(pos);
+        this.setLinearVelocity(direction);
+        Iterator var4 = this.getFixtureList().iterator();
 
-        SolidFixture fixture = new SolidFixture(this, bulletShape);
-        fixture.setDensity(1.0f);
-        fixture.setRestitution(0f);
-        fixture.setFriction(0f);
+        while(var4.hasNext()) {
+            Fixture fixture = (Fixture)var4.next();
+            fixture.setDensity(0.1F);
+            fixture.getDensity();
+        }
 
-        //addImage(bulletImage);
-
-        setPosition(enemyPosition);
-        setGravityScale(0);
-
-        direction.normalize();
-        setLinearVelocity(direction.mul(BULLET_SPEED));
-
-        world.addStepListener(this);
         this.setGravityScale(0.0F);
-        this.addImage(new BodyImage("data/Bullet.png", 1.0F));
+        this.addImage(new BodyImage("data/enemy-bullet.png", 1.0F));
         world.addStepListener(this);
 
-        addCollisionListener(new CollisionListener() {
+        // Add collision listener to handle player hits
+        this.addCollisionListener(new CollisionListener() {
             @Override
             public void collide(CollisionEvent e) {
-                if (destroyed) return;
-                Body other = e.getOtherBody();
-                if (other instanceof Player player && player.isAlive()) {
+                if (e.getOtherBody() instanceof Player player) {
                     player.loseHealth();
-                    System.out.println("Player hit by enemy bullet!");
-                    playShootSound();
-                    destroyed = true;
-                    destroy();
-                } else if (!(other instanceof EnemyShoot)) {
-                    destroyed = true;
-                    destroy();
                 }
+                destroy(); // Destroy bullet after hitting enemy
             }
         });
     }
 
-    private void playShootSound() {
-        if (shootSound != null) {
-            shootSound.play();
+
+    public void preStep(StepEvent stepEvent) {
+        ++this.lifetime;
+        if (this.lifetime > 500) {
+            this.setBullet(false);
+            this.destroy();
         }
+
     }
 
-    @Override
-    public void preStep(StepEvent e) {
-        if (age > MAX_LIFETIME) {
-            destroy();
-        }
+    public void postStep(StepEvent stepEvent) {
     }
-
     @Override
-    public void postStep(StepEvent e) {}
-
-    @Override
-    public void destroy() {
+    public void destroy()
+    {
+        shootSound.play();
+        setBullet(false);
         super.destroy();
     }
 }

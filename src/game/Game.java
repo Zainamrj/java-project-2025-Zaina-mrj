@@ -138,7 +138,7 @@ public class Game {
                 gameMusic.stop();
             }
         }
-
+        gameMusic.stop();
         view = new GameView(world, this, 1000, 800);
         ImageIcon soundOnIconOriginal = new ImageIcon("data/speaker_on.png");
         ImageIcon soundOffIconOriginal = new ImageIcon("data/speaker_off.png");

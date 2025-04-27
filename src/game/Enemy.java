@@ -16,6 +16,7 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
 
     private boolean facingRight = true;
     private AttachedImage currentImage = null;
+    private EnemyShoot activeShoot=null;
 
     public void flipHorizontal(boolean right) {
         if (right != facingRight) {
@@ -110,27 +111,38 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         world.removeStepListener(this);
         destroy();
     }
-    public void shoot() {
+
+    public EnemyShoot shoot() {
         System.out.println("Alive: " + alive);
         System.out.println("Player: " + player);
         if (!alive || player == null) {
             //System.out.println("Enemy cannot shoot: player is null or enemy is dead.");
-            return;
+            return null;
         }
 
         Vec2 enemyPos = getPosition();
-        float shootRange = 8f;
+        float shootRange = 100f;
         float distance = enemyPos.sub(player.getPosition()).length();
 
         System.out.println("EnemyPos: " + enemyPos);
         System.out.println("Distance: " + distance);
+        boolean var = distance <= shootRange;
 
+        System.out.println("Condition: " + var);
         if (distance <= shootRange) {
             Vec2 direction = player.getPosition().sub(enemyPos);
             System.out.println("Direction: " + direction);
-            new EnemyShoot(world, enemyPos, direction);
+            float speed = 25;
+            double hyp = Math.sqrt(direction.x * direction.x+direction.y* direction.y);
+            double angle = direction.y/direction.x;
+            Vec2 directionVector = new Vec2((float)(direction.x/hyp*speed), (float)(direction.y/hyp*speed));
+            Vec2 shootPos = new Vec2((float)(direction.x/hyp*2), (float)(direction.y/hyp*2));
+//            if (Math.abs(direction.x)>0.01 && Math.abs(direction.y)>0.01) {
+                return new EnemyShoot(world, new Vec2(enemyPos.x+shootPos.x, enemyPos.y+shootPos.y), directionVector);
+//            }
             //System.out.println("Enemy shooting at player. Distance: " + distance);
         }
+        return null;
     }
 
 
@@ -144,7 +156,6 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         float shootRange = 100f;
         float distance = enemyPos.sub(playerPos).length();
         //System.out.println("Enemy to player distance: " + distance);
-        shoot();
 
         // Movement logic
         if (playerPos.x > enemyPos.x + 0.5f) {
@@ -164,7 +175,11 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         flipHorizontal(movingRight);
 
         // SHOOT EVERY STEP IF IN RANGE (no cooldown)
-        shoot();
+        if (activeShoot==null || !activeShoot.isBullet()) {
+            if (Math.random()<0.2) {
+                activeShoot = shoot();
+            }
+        }
     }
 
     @Override

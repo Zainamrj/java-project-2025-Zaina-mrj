@@ -53,7 +53,7 @@ public abstract class Gamelevel extends World  {
         createPlatforms();
 
         player = new Player(this);
-        player.setPosition(new Vec2(3, -9f));
+        player.setPosition(new Vec2(-20, -9f));
         playerHealthBar = player.getHealthBar();
 
         this.addStepListener(healthBarUpdater);
