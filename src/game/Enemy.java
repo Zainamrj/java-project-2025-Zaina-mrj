@@ -3,6 +3,11 @@ package game;
 import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
+/**
+ * Enemy class represents a basic enemy in the game.
+ * It moves towards the player, shoots when in range, and has health management.
+ */
+
 public class Enemy extends Walker implements StepListener, CollisionListener {
     private static final float SPEED = 2f;
     private static final int MAX_HEALTH = 2;
@@ -194,11 +199,13 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
 
     }
 
+    // StepListener Methods
     @Override
     public void postStep(StepEvent e) {
         // Not used
     }
 
+    // CollisionListener Method
     @Override
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Shoot) {

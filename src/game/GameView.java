@@ -11,6 +11,19 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Point2D;
 
+/**
+ * Represents the visual rendering of the Forest Escape game.
+ *
+ * <p>This class extends {@link city.cs.engine.UserView} to provide a
+ * custom game view, painting dynamic backgrounds, HUD elements, and
+ * handling user interactions like muting sound by clicking on a speaker icon.</p>
+ *
+ * <p>It also implements {@link city.cs.engine.StepListener} to track
+ * player position and center the camera during gameplay.</p>
+ *
+ * @author
+ */
+
 public class GameView extends UserView implements StepListener {
 
     private Gamelevel currentLevel;
@@ -25,6 +38,14 @@ public class GameView extends UserView implements StepListener {
     private final Image speakerOn;
     private final Image speakerOff;
 
+    /**
+     * Constructs the GameView with the specified level, game, width, and height.
+     *
+     * @param level the initial Gamelevel to display
+     * @param game reference to the main Game controller
+     * @param width width of the view
+     * @param height height of the view
+     */
     public GameView(Gamelevel level, Game game, int width, int height) {
         super(level, width, height);
         this.currentLevel = level;
@@ -46,7 +67,6 @@ public class GameView extends UserView implements StepListener {
             public void mouseClicked(MouseEvent e) {
                 int mouseX = e.getX();
                 int mouseY = e.getY();
-
                 // Check if click is on the speaker icon
                 if (mouseX >= 700 && mouseX <= 750 && mouseY >= 20 && mouseY <= 70) {
                     game.setMuted(!game.isMuted());
@@ -56,6 +76,11 @@ public class GameView extends UserView implements StepListener {
         });
     }
 
+    /**
+     * Sets a new level in the view.
+     *
+     * @param level the new Gamelevel to display
+     */
     public void setLevel(Gamelevel level) {
         if (currentLevel != null) {
             currentLevel.removeStepListener(this);
@@ -66,6 +91,11 @@ public class GameView extends UserView implements StepListener {
         level.addStepListener(this);
     }
 
+    /**
+     * Paints the background based on the current level.
+     *
+     * @param g the Graphics2D object to paint on
+     */
     @Override
     protected void paintBackground(Graphics2D g) {
         if (currentLevel instanceof Level1) {
@@ -80,6 +110,11 @@ public class GameView extends UserView implements StepListener {
         }
     }
 
+    /**
+     * Paints the foreground including health bars, HUD elements like score, bullets, and boost timer.
+     *
+     * @param g the Graphics2D object to paint on
+     */
     @Override
     protected void paintForeground(Graphics2D g) {
 
@@ -111,6 +146,11 @@ public class GameView extends UserView implements StepListener {
         }
     }
 
+    /**
+     * Centers the view on the player's position before each step of the simulation.
+     *
+     * @param stepEvent the StepEvent triggered by the physics engine
+     */
     @Override
     public void preStep(StepEvent stepEvent) {
         Player player = currentLevel.getPlayer();
@@ -119,6 +159,11 @@ public class GameView extends UserView implements StepListener {
         }
     }
 
+    /**
+     * Unused post-step method (required by StepListener interface).
+     *
+     * @param stepEvent the StepEvent triggered after the physics step
+     */
     @Override
     public void postStep(StepEvent stepEvent) {
         // Not used

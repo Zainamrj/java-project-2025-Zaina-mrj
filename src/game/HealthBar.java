@@ -6,6 +6,18 @@ import org.jbox2d.common.Vec2;
 
 import java.awt.*;
 
+/**
+ * Represents a health bar that visually tracks the health of a player or enemy in the game.
+ *
+ * <p>The HealthBar class provides methods to update, draw, and manage health status,
+ * and triggers owner elimination when health depletes.</p>
+ *
+ * <p>The health bar changes color based on remaining health:
+ * green for healthy, yellow for medium health, and red for low health.</p>
+ *
+ * @author
+ */
+
 public class HealthBar {
 
     private float maxHealth;

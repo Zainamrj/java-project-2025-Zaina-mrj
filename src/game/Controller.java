@@ -2,6 +2,11 @@ package game;
 
 import java.awt.event.*;
 
+/**
+ * Controller class handles keyboard input for the player and level control.
+ * It manages player movement, jumping, sprinting, shooting, boosting, and pausing the game.
+ */
+
 public class Controller implements KeyListener {
 
     private static final float WALKING_SPEED = 4;
@@ -19,10 +24,22 @@ public class Controller implements KeyListener {
     private boolean debug = false;
     private String controlScheme = "Arrow Keys"; // default
 
+
+    /**
+     * Get the current control scheme (e.g., Arrow Keys or WASD).
+     * @return the control scheme name
+     */
     public String getControlScheme() {
         return controlScheme;
     }
 
+
+
+
+    /**
+     * Set a new control scheme.
+     * @param scheme the new control scheme
+     */
     public void setControlScheme(String scheme) {
         this.controlScheme = scheme;
         // You’ll also need to rebind your keyListener logic here,
@@ -30,7 +47,11 @@ public class Controller implements KeyListener {
     }
 
 
-
+    /**
+     * Constructs a Controller object.
+     * @param player the player character controlled by the keys
+     * @param level the current game level
+     */
     public Controller(Player player, Gamelevel level) {
         this.player = player;
         this.level = level;
@@ -143,11 +164,18 @@ public class Controller implements KeyListener {
             player.startWalking(speed);
         }
     }
-
+    /**
+     * Sets the player object for this controller.
+     * @param player the player to control
+     */
     public void setPlayer(Player player) {
         this.player = player;
     }
 
+    /**
+     * Sets the game level this controller interacts with.
+     * @param level the game level
+     */
     public void setLevel(Gamelevel level) {
         this.level = level;
     }

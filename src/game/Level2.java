@@ -5,8 +5,23 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Represents the second level (Level 2) of the Forest Escape game.
+ *
+ * <p>In Level 2, additional platforms are added, coins are scattered across platforms,
+ * and ground-based patrolling enemies are introduced to increase difficulty.
+ * The win condition requires collecting enough coins and defeating all enemies.</p>
+ *
+ * <p>Extends {@link Gamelevel} to inherit basic level functionality.</p>
+ *
+ * @author
+ */
+
 public class Level2 extends Gamelevel {
 
+    /**
+     * Populates Level 2 by adding platforms, coins, and ground enemies with patrol ranges.
+     */
     @Override
     protected void populateLevel() {
 
@@ -48,11 +63,25 @@ public class Level2 extends Gamelevel {
 
    }
 
-    private void addPlatform(Vec2 position, Vec2 size) {
+
+    /**
+     * Adds a static platform at the specified position and size.
+     *
+     * @param position the Vec2 position to place the platform
+     * @param size the Vec2 size (width, height) of the platform
+     */
+   private void addPlatform(Vec2 position, Vec2 size) {
         new Platform(this, position, size);
         platformPositions.add(position); // inherited from Gamelevel
     }
 
+    /**
+     * Adds a ground enemy with a health bar and sets its patrol boundaries.
+     *
+     * @param position the spawn position of the enemy
+     * @param leftBound the left boundary of enemy patrol
+     * @param rightBound the right boundary of enemy patrol
+     */
     private void addEnemyWithHealthBar(Vec2 position, float leftBound, float rightBound) {
         Enemy enemy = new Enemy(this, position, leftBound, rightBound);
         enemy.setGame(game);
@@ -63,6 +92,10 @@ public class Level2 extends Gamelevel {
         enemyHealthBars.add(enemyBar);
     }
 
+    /**
+     * Checks the win condition for Level 2.
+     * <p>The player must have collected at least 100 score points and defeated all enemies to complete the level.</p>
+     */
     @Override
     public void checkWinCondition() {
         boolean allEnemiesDead = enemies.stream().allMatch(enemy -> enemy.isDestroyed());

@@ -10,6 +10,19 @@ import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
+/**
+ * Abstract base class for all levels in the Forest Escape game.
+ *
+ * <p>This class defines the common structure and behavior for game levels,
+ * including player setup, platforms, enemies, health bar updates,
+ * and handling win conditions. Each level extending this class must implement
+ * its own specific win logic and population of objects.</p>
+ *
+ * <p>Extends {@link city.cs.engine.World} for physics and collision simulation.</p>
+ *
+ * @author
+ */
+
 public abstract class Gamelevel extends World  {
     protected Player player;
     private HealthBar playerHealthBar;
@@ -32,6 +45,11 @@ public abstract class Gamelevel extends World  {
         startTime = System.currentTimeMillis();
     }
 
+    /**
+     * Gets the elapsed time since the level started in seconds.
+     *
+     * @return time in seconds
+     */
     public int getLevelTimeInSeconds() {
         long now = System.currentTimeMillis();
         long elapsedMillis = now - startTime;
@@ -40,6 +58,11 @@ public abstract class Gamelevel extends World  {
 
     private final List<Runnable> actions = new ArrayList<>();
 
+    /**
+     * Adds an action to be executed after the next physics step.
+     *
+     * @param action the Runnable action to add
+     */
     public void addAction(Runnable action) {
         actions.add(action);
     }
@@ -48,7 +71,9 @@ public abstract class Gamelevel extends World  {
 
 
 
-
+    /**
+     * Constructs a new Gamelevel, initializing player, ground, and platforms.
+     */
     public Gamelevel() {
         super();
         this.setGravity(9.8f);
@@ -62,7 +87,11 @@ public abstract class Gamelevel extends World  {
 
         this.addStepListener(healthBarUpdater);
     }
-
+    /**
+     * Links this level to the main game controller.
+     *
+     * @param game the main Game instance
+     */
     public void setGame(Game game) {
         this.game = game;
     }
@@ -71,10 +100,20 @@ public abstract class Gamelevel extends World  {
         return player;
     }
 
+    /**
+     * Returns the player's health bar.
+     *
+     * @return the player's HealthBar
+     */
     public HealthBar getPlayerHealthBar() {
         return playerHealthBar;
     }
 
+    /**
+     * Returns the list of current enemies.
+     *
+     * @return a list of enemies
+     */
     public List<Enemy> getEnemies() {
         return enemies;
     }
@@ -83,6 +122,11 @@ public abstract class Gamelevel extends World  {
         return enemyHealthBars;
     }
 
+    /**
+     * Sets the game over state and decides if the player won or lost.
+     *
+     * @param playerWon true if the player completed the level successfully, false if defeated
+     */
     public void setGameOver(boolean playerWon) {
         gameOver = true;
         if (playerWon) {
@@ -94,6 +138,11 @@ public abstract class Gamelevel extends World  {
         }
     }
 
+    /**
+     * Checks whether the game has ended.
+     *
+     * @return true if the game is over, false otherwise
+     */
     public boolean isGameOver() {
         return gameOver;
     }

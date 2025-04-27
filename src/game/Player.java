@@ -6,6 +6,14 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import org.jbox2d.common.Vec2;
 
+/**
+ * The Player class represents the player character in the game.
+ * It extends {@link Walker} and implements {@link StepListener} to manage the player's movement, health, score,
+ * power-ups, and interactions within the game world.
+ * The player can jump, shoot, gain power-ups, and lose health. The class also handles the player's visual representation,
+ * speed, and boosts.
+ */
+
 public class Player extends Walker implements StepListener {
 
     private static final Shape playerShape = new BoxShape(0.5f, 1.5f);
@@ -41,6 +49,13 @@ public class Player extends Walker implements StepListener {
     private AttachedImage sparkEffect = null;
     public float getSpeed() { return currentSpeed; }
 
+    /**
+     * Creates a new Player object.
+     * Initializes the player's health bar, gravity, image, and other properties.
+     * Adds a sensor to detect ground contact for jumping logic.
+     *
+     * @param world The game world where the player will exist.
+     */
     public Player(World world) {
         super(world, playerShape);
         this.world = world;
@@ -66,6 +81,12 @@ public class Player extends Walker implements StepListener {
         });
     }
 
+
+    /**
+     * Returns the current speed of the player, considering any active boost.
+     *
+     * @return The player's current speed.
+     */
     public float getMoveSpeed() {
         return boostActive ? baseSpeed * 10 : baseSpeed;
     }
@@ -183,6 +204,12 @@ public class Player extends Walker implements StepListener {
     }
 
 
+
+    /**
+     * Updates the player's state before each step in the game, such as handling jump logic and boost expiration.
+     *
+     * @param e The step event.
+     */
     @Override
     public void preStep(StepEvent e) {
         if (lastJumpTime > 0) lastJumpTime--;

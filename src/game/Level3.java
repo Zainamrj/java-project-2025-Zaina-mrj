@@ -7,8 +7,26 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Represents the third and final level (Level 3) of the Forest Escape game.
+ *
+ * <p>Level 3 introduces more complexity by adding coins, platform enemies, ground enemies,
+ * boost pickups, and double-score pickups. The player must collect coins, manage power-ups,
+ * and defeat all enemies to complete the level.</p>
+ *
+ * <p>Extends {@link Gamelevel} to inherit base game level functionality.</p>
+ *
+ * @author
+ */
+
 public class Level3 extends Gamelevel {
 
+
+
+    /**
+     * Populates Level 3 by placing coins, enemies, boost pickups,
+     * double score pickups, and ground pickups across the world.
+     */
     @Override
     protected void populateLevel() {
 
@@ -74,6 +92,15 @@ public class Level3 extends Gamelevel {
             coin.setPosition(new Vec2(x, y));
         }
     }
+
+    /**
+     * Adds a new enemy with an attached health bar to the world,
+     * and sets patrol range between left and right boundaries.
+     *
+     * @param position the starting position of the enemy
+     * @param leftBound the left boundary of the enemy patrol
+     * @param rightBound the right boundary of the enemy patrol
+     */
     // ✅ Helper method
     private void addEnemyWithHealthBar(Vec2 position, float leftBound, float rightBound) {
         Enemy enemy = new Enemy(this, position, leftBound, rightBound);
@@ -85,6 +112,10 @@ public class Level3 extends Gamelevel {
         enemyHealthBars.add(enemyBar);
     }
 
+    /**
+     * Checks the win condition for Level 3.
+     * <p>The player must collect at least 300 score points and defeat all enemies to complete the level.</p>
+     */
     @Override
     public void checkWinCondition() {
         boolean allEnemiesDead = enemies.stream().allMatch(enemy -> enemy.isDestroyed());
@@ -95,7 +126,9 @@ public class Level3 extends Gamelevel {
         }
     }
 
-    // Ensure to call this from a proper location where it continuously checks the condition
+    /**
+     * Updates the level state, checking for the win condition and setting game over if completed.
+     */
     public void update() {
         checkWinCondition();
         if (isGameOver()) {

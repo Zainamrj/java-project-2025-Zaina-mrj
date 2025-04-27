@@ -8,7 +8,15 @@ import java.io.IOException;
 import javax.sound.sampled.*;
 
 /**
- * Main game launcher class with Menu, Settings, Play, and End-Game screens.
+ * The main launcher class for the Forest Escape game.
+ *
+ * <p>This class handles the main menu, settings menu, game initialization,
+ * gameplay, level progression, sound management, and end-game handling.</p>
+ *
+ * <p>It integrates city.cs.engine for game physics and uses Swing components
+ * for UI dialogs and settings adjustments.</p>
+ *
+ * @author
  */
 public class Game {
 
@@ -23,9 +31,17 @@ public class Game {
         return view;
     }
 
+    /**
+     * Constructs the Game instance and launches the main menu.
+     */
     public Game() {
         showMainMenu();
     }
+
+    /**
+     * Displays the main menu and handles navigation to start the game,
+     * open settings, or exit the game.
+     */
 
     private void showMainMenu() {
         String[] options = {"Start Game", "Settings", "Exit"};
@@ -53,6 +69,10 @@ public class Game {
         }
     }
 
+    /**
+     * Displays the settings dialog allowing volume control, mute toggle,
+     * and control scheme selection.
+     */
     private void showSettings() {
 
         JSlider volumeSlider = new JSlider(0, 100, 50);
@@ -101,6 +121,11 @@ public class Game {
         }
     }
 
+    /**
+     * Mutes or unmutes the background game music.
+     *
+     * @param muted true to mute, false to unmute
+     */
     public void setMuted(boolean muted) {
         isMuted = muted;
         if (gameMusic != null) {
@@ -112,10 +137,20 @@ public class Game {
         }
     }
 
+    /**
+     * Checks whether the game music is muted.
+     *
+     * @return true if muted, false otherwise
+     */
     public boolean isMuted() {
         return isMuted;
     }
 
+
+    /**
+     * Initializes the game environment, starting the first level, setting
+     * up music, and preparing the game window and controls.
+     */
     private void initGame() {
         world = new Level1();
         world.startLevelTimer();
@@ -207,6 +242,9 @@ public class Game {
         view.requestFocusInWindow();
     }
 
+    /**
+     * Displays the end game screen and prompts the player to restart or exit.
+     */
     public void showEndGame() {
         world.stop();
         String[] opts = {"Restart", "Exit"};
@@ -227,7 +265,12 @@ public class Game {
             System.exit(0);
         }
     }
-
+    /**
+     * Sets the volume for the given SoundClip.
+     *
+     * @param clip the SoundClip whose volume to set
+     * @param volume a float value between 0.05 and 1.0 representing volume level
+     */
     public void setClipVolume(SoundClip clip, float volume) {
         if (clip == null) return;
 
@@ -251,10 +294,9 @@ public class Game {
         }
     }
 
-
-
-
-
+    /**
+     * Proceeds to the next game level or shows the end game screen if all levels are completed.
+     */
     public void goToNextLevel() {
         int timeTaken = world.getLevelTimeInSeconds();
         int m = timeTaken / 60, s = timeTaken % 60;
@@ -326,6 +368,11 @@ public class Game {
         }
     }
 
+    /**
+     * Main method to launch the game.
+     *
+     * @param args command line arguments (not used)
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(Game::new);
     }
