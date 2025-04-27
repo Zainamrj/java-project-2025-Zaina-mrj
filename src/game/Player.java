@@ -8,9 +8,9 @@ import org.jbox2d.common.Vec2;
 
 public class Player extends Walker implements StepListener {
 
-    private static final Shape playerShape = new BoxShape(0.5f, 1);
-    private static final BodyImage imageRight = new BodyImage("data/player1.png", 2f);
-    private static final BodyImage imageLeft = new BodyImage("data/player1.png", 2f);
+    private static final Shape playerShape = new BoxShape(0.5f, 1.5f);
+    private static final BodyImage imageRight = new BodyImage("data/player1.png", 3f);
+    private static final BodyImage imageLeft = new BodyImage("data/player1.png", 3f);
 
     private final World world;
     private final HealthBar healthBar;
@@ -20,10 +20,10 @@ public class Player extends Walker implements StepListener {
 
     private int score = 0;
     private int powerup = 0;
-    private int bullets = 15;
+    private int bullets = 30;
     private int boost = 0;
 
-    private final int maxHealth = 10;
+    private final int maxHealth = 20;
     private int currentHealth = maxHealth;
 
     private boolean isJumping = false;

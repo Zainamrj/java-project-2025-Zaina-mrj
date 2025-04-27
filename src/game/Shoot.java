@@ -39,6 +39,7 @@ public class Shoot extends DynamicBody implements StepListener {
         this.setGravityScale(0.0F);
         this.addImage(new BodyImage("data/Bullet.png", 1.0F));
         world.addStepListener(this);
+        playShootSound();
 
         // Add collision listener to handle player hits
         this.addCollisionListener(new CollisionListener() {
@@ -46,8 +47,8 @@ public class Shoot extends DynamicBody implements StepListener {
             public void collide(CollisionEvent e) {
                 if (e.getOtherBody() instanceof Enemy enemy) {
                     enemy.loseHealth();
-                    destroy(); // Destroy bullet after hitting enemy
                 }
+                destroy(); // Destroy bullet after hitting enemy
             }
         });
     }
@@ -59,6 +60,11 @@ public class Shoot extends DynamicBody implements StepListener {
             this.destroy();
         }
 
+    }
+    private void playShootSound() {
+        if (shootSound != null) {
+            shootSound.play();
+        }
     }
 
     public void postStep(StepEvent stepEvent) {

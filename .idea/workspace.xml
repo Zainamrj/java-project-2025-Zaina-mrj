@@ -5,55 +5,30 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e93d28cb-9169-4dc3-9534-a4d5ba53024b" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/CityEngine.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/data/enemy-bullet.jpeg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/data/enemy-bullet.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/java-project-2025-Zaina-mrj.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/CityEngine.jar" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/EnemyShootOld.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/uiDesigner.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/CityGame.iml" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/CityGame.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Boost.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Boost.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/BulletPickup.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/BulletPickup.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Coin.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Coin.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Controller.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Controller.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/DoubleScorePickup.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/DoubleScorePickup.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/EndGamePanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/EndGamePanel.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/EnemyShoot$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/EnemyShoot$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/EnemyShoot.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/EnemyShoot.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Game$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Game$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Game$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Game$2.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Game$3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Game$3.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Game.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Game.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/GameView$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/GameView$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/GameView.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/GameView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Gamelevel$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Gamelevel$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Gamelevel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Gamelevel.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/HealthBar.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/HealthBar.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Level1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Level1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Level2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Level2.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Level3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Level3.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Lives.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Lives.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/MainMenuPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/MainMenuPanel.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Pickup.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Pickup.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Platform.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Platform.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Player$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Player$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Player.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Powerups.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Powerups.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Recovery.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Recovery.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Shoot$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Shoot$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/Shoot.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/Shoot.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/CityGame/game/override.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/CityGame/game/override.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/CityGame.iml" beforeDir="false" afterPath="$PROJECT_DIR$/src/CityGame.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Enemy.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Enemy.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/EnemyShoot$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/EnemyShoot$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/EnemyShoot.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/EnemyShoot.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Game.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Game.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Gamelevel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Gamelevel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Level1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Level1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Level2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Level2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Level3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Level3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/MainMenuPanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/MainMenuPanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Player.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Shoot$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Shoot$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Shoot.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/java-project-2025-Zaina-mrj/game/Shoot.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/game/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Enemy.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/game/EnemyShoot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/EnemyShoot.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/game/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Game.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/game/Gamelevel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Gamelevel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/Level1.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Level1.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/Level2.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Level2.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/Level3.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Level3.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/MainMenuPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/MainMenuPanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/Platform.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Platform.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Player.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/Shoot.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/Shoot.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,26 +46,39 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Game.executor": "Debug",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/java-project-2025-Zaina-mrj/lib/CityEngine.jar",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Game.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/java-project-2025-Zaina-mrj/lib/CityEngine.jar&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
+    <configuration name="Game" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="game.Game" />
+      <module name="java-project-2025-Zaina-mrj" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="game.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="CityGame" />
       <method v="2">
@@ -104,6 +92,11 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.Game" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -122,7 +115,14 @@
       <option name="presentableId" value="Default" />
       <updated>1745712134747</updated>
       <workItem from="1745712135867" duration="445000" />
-      <workItem from="1745712707395" duration="362000" />
+      <workItem from="1745712707395" duration="10773000" />
+      <workItem from="1745724966547" duration="218000" />
+      <workItem from="1745725190602" duration="7680000" />
+      <workItem from="1745749885988" duration="4768000" />
+      <workItem from="1745759877354" duration="205000" />
+      <workItem from="1745760144462" duration="43000" />
+      <workItem from="1745760194461" duration="23000" />
+      <workItem from="1745760269674" duration="1887000" />
     </task>
     <servers />
   </component>

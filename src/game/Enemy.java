@@ -5,18 +5,23 @@ import org.jbox2d.common.Vec2;
 
 public class Enemy extends Walker implements StepListener, CollisionListener {
     private static final float SPEED = 2f;
-    private static final int MAX_HEALTH = 4;
+    private static final int MAX_HEALTH = 2;
 
     private int currentHealth = MAX_HEALTH;
     private boolean movingRight = true;
     private boolean alive = true;
     private int bullets = 50;
-    private static final BodyImage imageRight = new BodyImage("data/enemy.png", 2f);
-    private static final BodyImage imageLeft = new BodyImage("data/enemy.png", 2f);
+    private static final BodyImage imageRight = new BodyImage("data/enemy.png", 3f);
+    private static final BodyImage imageLeft = new BodyImage("data/enemy.png", 3f);
 
     private boolean facingRight = true;
     private AttachedImage currentImage = null;
     private EnemyShoot activeShoot=null;
+
+    public boolean isDestroyed() {
+        return destroyed;
+    }
+
 
     public void flipHorizontal(boolean right) {
         if (right != facingRight) {
@@ -38,6 +43,7 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
 
     private float leftBound;
     private float rightBound;
+    private boolean destroyed = false;
 
     public Enemy(Gamelevel world, Vec2 position, float leftBound, float rightBound) {
         super(world, normalShape());
@@ -53,7 +59,7 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
     }
 
     private static Shape normalShape() {
-        return new BoxShape(1.5f, 2f);
+        return new BoxShape(1.5f, 1.5f);
     }
 
     public void setGame(Game game) {
@@ -102,6 +108,7 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         if (!alive) return;
 
         alive = false;
+        destroyed = true;
 
         if (healthBar != null) {
             healthBar.destroy();
@@ -110,6 +117,8 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         world.removeEnemy(this);
         world.removeStepListener(this);
         destroy();
+
+
     }
 
     public EnemyShoot shoot() {
@@ -175,11 +184,14 @@ public class Enemy extends Walker implements StepListener, CollisionListener {
         flipHorizontal(movingRight);
 
         // SHOOT EVERY STEP IF IN RANGE (no cooldown)
-        if (activeShoot==null || !activeShoot.isBullet()) {
-            if (Math.random()<0.2) {
-                activeShoot = shoot();
+        if (distance <= 15f) { // only shoot if within 15 units
+            if (activeShoot == null || !activeShoot.isBullet()) {
+                if (Math.random() < 0.02) { // smaller chance to shoot
+                    activeShoot = shoot();
+                }
             }
         }
+
     }
 
     @Override

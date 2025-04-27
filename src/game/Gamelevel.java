@@ -1,8 +1,12 @@
 package game;
 
 import city.cs.engine.*;
+import city.cs.engine.Shape;
 import org.jbox2d.common.Vec2;
+
+import java.awt.*;
 import java.util.*;
+import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
@@ -53,7 +57,7 @@ public abstract class Gamelevel extends World  {
         createPlatforms();
 
         player = new Player(this);
-        player.setPosition(new Vec2(-20, -9f));
+        player.setPosition(new Vec2(3, -9f));
         playerHealthBar = player.getHealthBar();
 
         this.addStepListener(healthBarUpdater);
@@ -108,39 +112,41 @@ public abstract class Gamelevel extends World  {
 
     protected void createPlatforms() {
         Shape platformShape = new BoxShape(3.5f, 0.5f);
+
         for (Vec2 pos : platformPositions) {
-            StaticBody platform = new StaticBody(this, platformShape);
+            StaticBody platform = new PlatformBody(this, platformShape);
             platform.setPosition(pos);
             setPlatformFriction(platform, 0.8f);
         }
 
-        StaticBody slopedPlatform = new StaticBody(this, new BoxShape(4f, 0.5f));
+        StaticBody slopedPlatform = new PlatformBody(this, new BoxShape(4f, 0.5f));
         slopedPlatform.setPosition(new Vec2(25, -3f));
         slopedPlatform.setAngle(0.3f);
         setPlatformFriction(slopedPlatform, 1.0f);
 
-        StaticBody wall1 = new StaticBody(this, new BoxShape(0.5f, 3f));
+        StaticBody wall1 = new PlatformBody(this, new BoxShape(0.5f, 3f));
         wall1.setPosition(new Vec2(32, -8f));
         setPlatformFriction(wall1, 0.2f);
 
-        StaticBody wall2 = new StaticBody(this, new BoxShape(0.5f, 3f));
+
+        StaticBody wall2 = new PlatformBody(this, new BoxShape(0.5f, 3f));
         wall2.setPosition(new Vec2(45, -3f));
         setPlatformFriction(wall2, 0.2f);
 
-        StaticBody islandBase = new StaticBody(this, platformShape);
+        StaticBody islandBase = new PlatformBody(this, platformShape);
         islandBase.setPosition(new Vec2(70, 3f));
         setPlatformFriction(islandBase, 0.8f);
 
-        StaticBody islandLeft = new StaticBody(this, new BoxShape(1f, 0.5f));
+        StaticBody islandLeft = new PlatformBody(this, new BoxShape(1f, 0.5f));
         islandLeft.setPosition(new Vec2(66, 2f));
         setPlatformFriction(islandLeft, 0.8f);
 
-        StaticBody islandRight = new StaticBody(this, new BoxShape(1f, 0.5f));
+        StaticBody islandRight = new PlatformBody(this, new BoxShape(1f, 0.5f));
         islandRight.setPosition(new Vec2(74, 2f));
         setPlatformFriction(islandRight, 0.8f);
 
         for (int i = 0; i < 5; i++) {
-            StaticBody stair = new StaticBody(this, new BoxShape(1f, 0.5f));
+            StaticBody stair = new PlatformBody(this, new BoxShape(1f, 0.5f));
             stair.setPosition(new Vec2(90 + (i * 2), -10 + (i * 2)));
             setPlatformFriction(stair, 0.6f);
         }
@@ -151,22 +157,6 @@ public abstract class Gamelevel extends World  {
             fixture.setDensity(friction);
         }
     }
-
-    public void addEnemyWithHealthBar(Enemy enemy) {
-        enemies.add(enemy);
-        enemy.setGame(game);
-
-        HealthBar enemyBar = new HealthBar(enemy.getWorld(), enemy, false);
-        enemyBar.setAttachedTo(enemy);
-        enemy.setHealthBar(enemyBar);
-        enemyHealthBars.add(enemyBar);
-
-        this.addStepListener(enemy); // StepListener for patrol movement
-        enemy.shoot();       // Start firing bullets
-    }
-
-
-
 
     public void removeEnemy(Enemy enemy) {
         enemies.remove(enemy);
